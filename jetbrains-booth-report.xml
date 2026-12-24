@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="30" name="IntelliJ IDEA HTTP Client">
+  <testsuite tests="30" name="jetbrains-booth-check" failures="0" errors="0" skip="0">
+    <testcase classname="http.Check_the_explicitly_enabled_local_booth" name="Response" time="1.273" />
+    <testcase classname="http.Check_the_explicitly_enabled_local_booth" name="Shared booth protocol is available" time="0.039" />
+    <testcase classname="http.Check_the_explicitly_enabled_local_booth" name="Response Handler" time="4.448" />
+    <testcase classname="http.The_live_board_includes_its_local_assets" name="Response" time="0.037" />
+    <testcase classname="http.The_live_board_includes_its_local_assets" name="Live board is available" time="0.117" />
+    <testcase classname="http.The_live_board_includes_its_local_assets" name="Response Handler" time="1.755" />
+    <testcase classname="http.Create_an_anonymous_run" name="Response" time="0.055" />
+    <testcase classname="http.Create_an_anonymous_run" name="Run has a public label and private token" time="0.015" />
+    <testcase classname="http.Create_an_anonymous_run" name="Response Handler" time="1.081" />
+    <testcase classname="http.Public_board_exposes_the_run_without_its_token" name="Response" time="0.021" />
+    <testcase classname="http.Public_board_exposes_the_run_without_its_token" name="Public state includes the active run" time="0.08" />
+    <testcase classname="http.Public_board_exposes_the_run_without_its_token" name="Response Handler" time="0.601" />
+    <testcase classname="http.A_spectator_sends_one_bounded_design" name="Response" time="0.038" />
+    <testcase classname="http.A_spectator_sends_one_bounded_design" name="Spectator design is accepted" time="0.003" />
+    <testcase classname="http.A_spectator_sends_one_bounded_design" name="Response Handler" time="0.656" />
+    <testcase classname="http.The_player_retrieves_the_design_with_the_private_token" name="Response" time="0.025" />
+    <testcase classname="http.The_player_retrieves_the_design_with_the_private_token" name="Player receives the chosen design" time="0.002" />
+    <testcase classname="http.The_player_retrieves_the_design_with_the_private_token" name="Response Handler" time="0.339" />
+    <testcase classname="http.A_second_design_cannot_replace_the_first" name="Response" time="0.019" />
+    <testcase classname="http.A_second_design_cannot_replace_the_first" name="Duplicate design is rejected" time="0.002" />
+    <testcase classname="http.A_second_design_cannot_replace_the_first" name="Response Handler" time="0.325" />
+    <testcase classname="http.The_player_records_the_first_valid_view" name="Response" time="0.104" />
+    <testcase classname="http.The_player_records_the_first_valid_view" name="First view is recorded" time="0.002" />
+    <testcase classname="http.The_player_records_the_first_valid_view" name="Response Handler" time="0.257" />
+    <testcase classname="http.Cancel_the_run" name="Response" time="0.015" />
+    <testcase classname="http.Cancel_the_run" name="Run cancellation succeeds" time="0.002" />
+    <testcase classname="http.Cancel_the_run" name="Response Handler" time="0.192" />
+    <testcase classname="http.The_token_cannot_be_reused" name="Response" time="0.014" />
+    <testcase classname="http.The_token_cannot_be_reused" name="Cancelled run is inaccessible" time="0.002" />
+    <testcase classname="http.The_token_cannot_be_reused" name="Response Handler" time="0.252" />
+  </testsuite>
+</testsuites>
+

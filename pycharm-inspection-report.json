@@ -1,0 +1,41 @@
+{
+  "tool": "PyCharm 2024.1.4 PC-241.18034.82",
+  "scope": "HTML unknown tags and attribute values on isolated copies",
+  "control": "Deliberately invalid tag detected in both runs",
+  "pages": 3,
+  "displayBeforeSha256": "1D51D8C6F36AFBC51547C21D006AF4764BD3A4812370AE41A1A64A1AC084A99D",
+  "displayAfterSha256": "2CD64A6123A3732ABA884FE443B9FC421A921B26D2E3984CD4CE64CF8903C19D",
+  "before": [
+    {
+      "file": "display.html",
+      "line": 47,
+      "inspection": "HtmlWrongAttributeValue"
+    }
+  ],
+  "after": [],
+  "limitation": "IDE logged a Python indexing error during startup. The targeted HTML control and findings were verified. This is not a full project inspection.",
+  "followup": {
+    "run": "v16",
+    "scope": "Targeted HTML unknown tags, targets and attributes",
+    "sha256": {
+      "index.html": "3D6AD183F5D6B064180D5A4D32129C1844C9FE5ED5485DFFDF8F0F8FC2A28FB9",
+      "display.html": "829D8F262AC0C2AE6C334349ED231C13B4D656D123871172927A629191736AC4",
+      "spotter.html": "9630E7FED39295C87B061843F613BEED0DD9EFB7F8758246CB053A0B8FCD072B"
+    },
+    "controlDetected": true,
+    "productFindings": 0,
+    "limitation": "IDE logged indexing errors. The invalid-tag control was detected. This is a targeted HTML inspection."
+  },
+  "previousFollowup": {
+    "run": "v13",
+    "scope": "Targeted HTML unknown tags, targets and attributes",
+    "sha256": {
+      "index.html": "A1204670F88BE46DAF970EFAA99F7ED3A8F5ADEDF1E132CB59C55A9BCFCFD52B",
+      "display.html": "2CD64A6123A3732ABA884FE443B9FC421A921B26D2E3984CD4CE64CF8903C19D",
+      "spotter.html": "9630E7FED39295C87B061843F613BEED0DD9EFB7F8758246CB053A0B8FCD072B"
+    },
+    "controlDetected": true,
+    "productFindings": 0,
+    "limitation": "IDE logged indexing errors. The invalid-tag control was detected. This is a targeted HTML inspection."
+  }
+}

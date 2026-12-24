@@ -1,0 +1,152 @@
+{
+  "scope": "Built-in and bounded audience STL corpus, independent Python topology audit",
+  "results": [
+    {
+      "name": "Cumulus Quay",
+      "method": "surface-net",
+      "triangles": 45272,
+      "closedEdges": 67908,
+      "status": "pass"
+    },
+    {
+      "name": "Harbor Mist",
+      "method": "surface-net",
+      "triangles": 46084,
+      "closedEdges": 69126,
+      "status": "pass"
+    },
+    {
+      "name": "Evening Port",
+      "method": "surface-net",
+      "triangles": 47008,
+      "closedEdges": 70512,
+      "status": "pass"
+    },
+    {
+      "name": "Twin Spires",
+      "method": "surface-net",
+      "triangles": 39420,
+      "closedEdges": 59130,
+      "status": "pass"
+    },
+    {
+      "name": "Spire District",
+      "method": "surface-net",
+      "triangles": 38776,
+      "closedEdges": 58164,
+      "status": "pass"
+    },
+    {
+      "name": "Towers at Dusk",
+      "method": "surface-net",
+      "triangles": 38632,
+      "closedEdges": 57948,
+      "status": "pass"
+    },
+    {
+      "name": "City Steps",
+      "method": "surface-net",
+      "triangles": 37956,
+      "closedEdges": 56934,
+      "status": "pass"
+    },
+    {
+      "name": "Art Deco Heights",
+      "method": "surface-net",
+      "triangles": 39788,
+      "closedEdges": 59682,
+      "status": "pass"
+    },
+    {
+      "name": "Crown District",
+      "method": "surface-net",
+      "triangles": 39872,
+      "closedEdges": 59808,
+      "status": "pass"
+    },
+    {
+      "name": "Matchday Cloud Cup",
+      "method": "surface-net",
+      "triangles": 35872,
+      "closedEdges": 53808,
+      "status": "pass"
+    },
+    {
+      "name": "Matchday Cloud Pad",
+      "method": "tetrahedral",
+      "triangles": 112896,
+      "closedEdges": 169344,
+      "status": "pass"
+    },
+    {
+      "name": "Matchday Cloud Medal",
+      "method": "surface-net",
+      "triangles": 23916,
+      "closedEdges": 35874,
+      "status": "pass"
+    },
+    {
+      "name": "Audience / Cloud 1 / Trophy",
+      "method": "surface-net",
+      "triangles": 35872,
+      "closedEdges": 53808,
+      "status": "pass"
+    },
+    {
+      "name": "Audience / Cloud 1 / Controller",
+      "method": "tetrahedral",
+      "triangles": 122864,
+      "closedEdges": 184296,
+      "status": "pass"
+    },
+    {
+      "name": "Audience / Cloud 1 / Medal",
+      "method": "surface-net",
+      "triangles": 25224,
+      "closedEdges": 37836,
+      "status": "pass"
+    },
+    {
+      "name": "Audience / Cloud 2 / Trophy",
+      "method": "surface-net",
+      "triangles": 32432,
+      "closedEdges": 48648,
+      "status": "pass"
+    },
+    {
+      "name": "Audience / Cloud 2 / Controller",
+      "method": "tetrahedral",
+      "triangles": 113732,
+      "closedEdges": 170598,
+      "status": "pass"
+    },
+    {
+      "name": "Audience / Cloud 2 / Medal",
+      "method": "surface-net",
+      "triangles": 24900,
+      "closedEdges": 37350,
+      "status": "pass"
+    },
+    {
+      "name": "Audience / Cloud 3 / Trophy",
+      "method": "tetrahedral",
+      "triangles": 114152,
+      "closedEdges": 171228,
+      "status": "pass"
+    },
+    {
+      "name": "Audience / Cloud 3 / Controller",
+      "method": "tetrahedral",
+      "triangles": 112556,
+      "closedEdges": 168834,
+      "status": "pass"
+    },
+    {
+      "name": "Audience / Cloud 3 / Medal",
+      "method": "surface-net",
+      "triangles": 23900,
+      "closedEdges": 35850,
+      "status": "pass"
+    }
+  ]
+}

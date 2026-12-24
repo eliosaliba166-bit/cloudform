@@ -1,0 +1,2311 @@
+{
+  "scope": "Actual row-control placement, software raster at the 660 × 390 reveal canvas, sampled on the renderer grid.",
+  "rows": [
+    {
+      "stage": 1,
+      "puzzleVariant": 0,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9659735349716446,
+      "softSimilarity": 0.9992499541564591
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 0,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9892241379310345,
+      "softSimilarity": 0.9997032999254724
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 0,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9659735349716446,
+      "softSimilarity": 0.9992574539537479
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 0,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9806034482758621,
+      "softSimilarity": 0.9993509011559616
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 1,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9715370018975332,
+      "softSimilarity": 0.9992687601664318
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 1,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9884259259259259,
+      "softSimilarity": 0.9996612882429327
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 1,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9715370018975332,
+      "softSimilarity": 0.9992759062077795
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 1,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9791666666666666,
+      "softSimilarity": 0.9993154987299796
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 2,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.956766917293233,
+      "softSimilarity": 0.9989036438702522
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 2,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9913793103448276,
+      "softSimilarity": 0.9997657013153682
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 2,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9620493358633776,
+      "softSimilarity": 0.9990554639274777
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 2,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9913793103448276,
+      "softSimilarity": 0.9997700079833781
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 3,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.96045197740113,
+      "softSimilarity": 0.9989742263391573
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 3,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9907407407407407,
+      "softSimilarity": 0.9997213892884257
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 3,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9638783269961977,
+      "softSimilarity": 0.9989927145777642
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 3,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9996156249097875
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 4,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9661921708185054,
+      "softSimilarity": 0.9993513573530709
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 4,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9913793103448276,
+      "softSimilarity": 0.9997657013153682
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 4,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9712746858168761,
+      "softSimilarity": 0.9994751163343946
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 4,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9913793103448276,
+      "softSimilarity": 0.9997700079833781
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 5,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9644760213143873,
+      "softSimilarity": 0.9994129799479077
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 5,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9913793103448276,
+      "softSimilarity": 0.9997644619019599
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 5,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.967741935483871,
+      "softSimilarity": 0.9994238015166086
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 5,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9870689655172413,
+      "softSimilarity": 0.9996564203416202
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 6,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.967741935483871,
+      "softSimilarity": 0.9991318020878549
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 6,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9791666666666666,
+      "softSimilarity": 0.9993062989729409
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 6,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.967741935483871,
+      "softSimilarity": 0.9991915650501936
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 6,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9791666666666666,
+      "softSimilarity": 0.9993138183501262
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 7,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9695817490494296,
+      "softSimilarity": 0.9991240582022796
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 7,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9776785714285714,
+      "softSimilarity": 0.999268398126238
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 7,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9695817490494296,
+      "softSimilarity": 0.9991841868264616
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 7,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9776785714285714,
+      "softSimilarity": 0.9992753897439905
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 8,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9527896995708155,
+      "softSimilarity": 0.998342148615167
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 8,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9827586206896551,
+      "softSimilarity": 0.9994874379492251
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 8,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9527896995708155,
+      "softSimilarity": 0.9982592249295881
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 8,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9827586206896551,
+      "softSimilarity": 0.9995380855055149
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 9,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9527896995708155,
+      "softSimilarity": 0.9982902086461014
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 9,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9821428571428571,
+      "softSimilarity": 0.9994918886628388
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 9,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9527896995708155,
+      "softSimilarity": 0.9981744053289607
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 9,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9821428571428571,
+      "softSimilarity": 0.9994841074617864
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 10,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9637096774193549,
+      "softSimilarity": 0.9990334672856992
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 10,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9827586206896551,
+      "softSimilarity": 0.9994874379492251
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 10,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9637096774193549,
+      "softSimilarity": 0.9989771213904175
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 10,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9827586206896551,
+      "softSimilarity": 0.9995380855055149
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 11,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9617706237424547,
+      "softSimilarity": 0.9990205833373663
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 11,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9833333333333333,
+      "softSimilarity": 0.9995333631735842
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 11,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9617706237424547,
+      "softSimilarity": 0.9989382398810188
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 11,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9833333333333333,
+      "softSimilarity": 0.9995261271682209
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 12,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9621212121212122,
+      "softSimilarity": 0.9990352516475081
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 12,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9791666666666666,
+      "softSimilarity": 0.9993929421333879
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 12,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9603024574669187,
+      "softSimilarity": 0.9990171012313248
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 12,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9791666666666666,
+      "softSimilarity": 0.9994276585213557
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 13,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9639468690702088,
+      "softSimilarity": 0.9990113739333313
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 13,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9776785714285714,
+      "softSimilarity": 0.9993517047930376
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 13,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9621212121212122,
+      "softSimilarity": 0.9989906300946062
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 13,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9776785714285714,
+      "softSimilarity": 0.9993876443745671
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 14,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9527896995708155,
+      "softSimilarity": 0.998404631302732
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 14,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9827586206896551,
+      "softSimilarity": 0.9994880278548929
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 14,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9549356223175965,
+      "softSimilarity": 0.998439968501113
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 14,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9827586206896551,
+      "softSimilarity": 0.9995320970530877
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 15,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9527896995708155,
+      "softSimilarity": 0.9983526573695666
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 15,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9821428571428571,
+      "softSimilarity": 0.9994982622938103
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 15,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9549356223175965,
+      "softSimilarity": 0.9983553379151505
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 15,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9821428571428571,
+      "softSimilarity": 0.9994931012139027
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 16,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9577464788732394,
+      "softSimilarity": 0.9989596277493201
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 16,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9827586206896551,
+      "softSimilarity": 0.9994880278548929
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 16,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9616935483870968,
+      "softSimilarity": 0.9989402855469393
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 16,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9827586206896551,
+      "softSimilarity": 0.9995320970530877
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 17,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9558232931726908,
+      "softSimilarity": 0.9989366069828539
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 17,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9833333333333333,
+      "softSimilarity": 0.9995415230634347
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 17,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9578313253012049,
+      "softSimilarity": 0.9989047864114615
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 17,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9833333333333333,
+      "softSimilarity": 0.9995351322498676
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 18,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9714285714285714,
+      "softSimilarity": 0.9993832180651345
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 18,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9866071428571429,
+      "softSimilarity": 0.9996203162905452
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 18,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9696969696969697,
+      "softSimilarity": 0.9993770174204192
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 18,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9866071428571429,
+      "softSimilarity": 0.9996590155392562
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 19,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9714285714285714,
+      "softSimilarity": 0.9993831202834718
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 19,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9866071428571429,
+      "softSimilarity": 0.9996181815334728
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 19,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9696969696969697,
+      "softSimilarity": 0.999376961939885
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 19,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9866071428571429,
+      "softSimilarity": 0.9996583208982867
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 20,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.963855421686747,
+      "softSimilarity": 0.9989644508381917
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 20,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9907407407407407,
+      "softSimilarity": 0.9997227885551436
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 20,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9658634538152611,
+      "softSimilarity": 0.9990054786410575
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 20,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9907407407407407,
+      "softSimilarity": 0.9997674784246185
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 21,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9619238476953907,
+      "softSimilarity": 0.9989612819045858
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 21,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9910714285714286,
+      "softSimilarity": 0.9997711232960181
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 21,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9639278557114228,
+      "softSimilarity": 0.9989788338792804
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 21,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9910714285714286,
+      "softSimilarity": 0.9997687671661615
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 22,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9579158316633266,
+      "softSimilarity": 0.9988353301268775
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 22,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9907407407407407,
+      "softSimilarity": 0.9997227885551436
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 22,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9618473895582329,
+      "softSimilarity": 0.9988140020615186
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 22,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9907407407407407,
+      "softSimilarity": 0.9997674784246185
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 23,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.956,
+      "softSimilarity": 0.998822967525359
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 23,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9910714285714286,
+      "softSimilarity": 0.9997726816586826
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 23,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.958,
+      "softSimilarity": 0.9987995837208679
+    },
+    {
+      "stage": 1,
+      "puzzleVariant": 23,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9910714285714286,
+      "softSimilarity": 0.9997695231679962
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 0,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9613733905579399,
+      "softSimilarity": 0.9991840052321047
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 0,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9791666666666666,
+      "softSimilarity": 0.9993677801716554
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 0,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9570815450643777,
+      "softSimilarity": 0.9985888340566712
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 0,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9756944444444444,
+      "softSimilarity": 0.9990249566789507
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 1,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9613733905579399,
+      "softSimilarity": 0.9991840052321047
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 1,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9791666666666666,
+      "softSimilarity": 0.9993265785446686
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 1,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9570815450643777,
+      "softSimilarity": 0.9985888340566712
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 1,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9756944444444444,
+      "softSimilarity": 0.999004071848373
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 2,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9518348623853211,
+      "softSimilarity": 0.9987808597761115
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 2,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9996234541838127
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 2,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9540229885057471,
+      "softSimilarity": 0.998788206443349
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 2,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9995555967669673
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 3,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9518348623853211,
+      "softSimilarity": 0.9987808597761115
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 3,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9995674908946
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 3,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9540229885057471,
+      "softSimilarity": 0.998788206443349
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 3,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9995059497441819
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 4,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9545454545454546,
+      "softSimilarity": 0.999025558157199
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 4,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9996234541838127
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 4,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9571045576407506,
+      "softSimilarity": 0.9989954584408258
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 4,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9995555967669673
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 5,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9545454545454546,
+      "softSimilarity": 0.999025558157199
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 5,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9996219394964034
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 5,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9571045576407506,
+      "softSimilarity": 0.9989954584408258
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 5,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9995547234603984
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 6,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9612068965517241,
+      "softSimilarity": 0.9989993128778619
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 6,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9618055555555556,
+      "softSimilarity": 0.9985999822417923
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 6,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.959051724137931,
+      "softSimilarity": 0.998823747439502
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 6,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9652777777777778,
+      "softSimilarity": 0.9987552385440163
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 7,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9612068965517241,
+      "softSimilarity": 0.9989993128778619
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 7,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9652777777777778,
+      "softSimilarity": 0.9987540858598238
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 7,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.959051724137931,
+      "softSimilarity": 0.998823747439502
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 7,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.96875,
+      "softSimilarity": 0.9989062132469949
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 8,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9493087557603687,
+      "softSimilarity": 0.9983338572773416
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 8,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9722222222222222,
+      "softSimilarity": 0.9991760198267396
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 8,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9493087557603687,
+      "softSimilarity": 0.9983034846358796
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 8,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.96875,
+      "softSimilarity": 0.998932417392517
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 9,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9494252873563218,
+      "softSimilarity": 0.9985300411694201
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 9,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9756944444444444,
+      "softSimilarity": 0.9993390292743138
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 9,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.944954128440367,
+      "softSimilarity": 0.9983282641039726
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 9,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9756944444444444,
+      "softSimilarity": 0.9992518783816007
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 10,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9516129032258065,
+      "softSimilarity": 0.9985995210655086
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 10,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9722222222222222,
+      "softSimilarity": 0.9991760198267396
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 10,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9516129032258065,
+      "softSimilarity": 0.9985692999661022
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 10,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.96875,
+      "softSimilarity": 0.998932417392517
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 11,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9517426273458445,
+      "softSimilarity": 0.9988028001153437
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 11,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9722222222222222,
+      "softSimilarity": 0.9992110559686528
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 11,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.946524064171123,
+      "softSimilarity": 0.9985823088475524
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 11,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9722222222222222,
+      "softSimilarity": 0.9991165578698408
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 12,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9560185185185185,
+      "softSimilarity": 0.9987614483252775
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 12,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9618055555555556,
+      "softSimilarity": 0.9987098213904629
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 12,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9537037037037037,
+      "softSimilarity": 0.9985567146022521
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 12,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9652777777777778,
+      "softSimilarity": 0.9989493605389609
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 13,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.953810623556582,
+      "softSimilarity": 0.9987736436213703
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 13,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9652777777777778,
+      "softSimilarity": 0.9988503762645686
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 13,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9515011547344111,
+      "softSimilarity": 0.9985721004937749
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 13,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.96875,
+      "softSimilarity": 0.9990812915571256
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 14,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.953810623556582,
+      "softSimilarity": 0.9985675027188422
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 14,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9722222222222222,
+      "softSimilarity": 0.9991526361143427
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 14,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9560185185185185,
+      "softSimilarity": 0.9986702491490037
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 14,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.96875,
+      "softSimilarity": 0.998967745534094
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 15,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9539170506912442,
+      "softSimilarity": 0.9987483311012361
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 15,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9756944444444444,
+      "softSimilarity": 0.9993380767257516
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 15,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9494252873563218,
+      "softSimilarity": 0.9985469458967922
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 15,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9756944444444444,
+      "softSimilarity": 0.9992530840852561
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 16,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9470588235294117,
+      "softSimilarity": 0.9982624409229914
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 16,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9722222222222222,
+      "softSimilarity": 0.9991526361143427
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 16,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9441176470588235,
+      "softSimilarity": 0.9981648637670066
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 16,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.96875,
+      "softSimilarity": 0.998967745534094
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 17,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.95,
+      "softSimilarity": 0.9985185241014488
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 17,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9722222222222222,
+      "softSimilarity": 0.9992161605594705
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 17,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9385964912280702,
+      "softSimilarity": 0.9980999818708431
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 17,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9722222222222222,
+      "softSimilarity": 0.9991251975648707
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 18,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9596774193548387,
+      "softSimilarity": 0.9989339396513335
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 18,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9756944444444444,
+      "softSimilarity": 0.9991254902210351
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 18,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.956989247311828,
+      "softSimilarity": 0.9987139606839692
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 18,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9791666666666666,
+      "softSimilarity": 0.999357613607159
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 19,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9571045576407506,
+      "softSimilarity": 0.9989446023161664
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 19,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9756944444444444,
+      "softSimilarity": 0.9991213915000569
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 19,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9544235924932976,
+      "softSimilarity": 0.9987280174053496
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 19,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9791666666666666,
+      "softSimilarity": 0.9993546899982788
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 20,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9571045576407506,
+      "softSimilarity": 0.9987408287151213
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 20,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9995555967669673
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 20,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9596774193548387,
+      "softSimilarity": 0.9988448450297696
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 20,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9826388888888888,
+      "softSimilarity": 0.9993812208475563
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 21,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9572192513368984,
+      "softSimilarity": 0.9989492065425885
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 21,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.999619029904679
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 21,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.952,
+      "softSimilarity": 0.9987451125870976
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 21,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9995377148456605
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 22,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9473684210526315,
+      "softSimilarity": 0.998163588466257
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 22,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9995555967669673
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 22,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9444444444444444,
+      "softSimilarity": 0.9980609566533323
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 22,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9826388888888888,
+      "softSimilarity": 0.9993812208475563
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 23,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9502923976608187,
+      "softSimilarity": 0.9984255433954108
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 23,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9996219394964034
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 23,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.938953488372093,
+      "softSimilarity": 0.9980483241079703
+    },
+    {
+      "stage": 2,
+      "puzzleVariant": 23,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9861111111111112,
+      "softSimilarity": 0.9995411319584926
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 0,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9645776566757494,
+      "softSimilarity": 0.9989395452331261
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 0,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9906542056074766,
+      "softSimilarity": 0.9997548571360771
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 0,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9645776566757494,
+      "softSimilarity": 0.9989596718054425
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 0,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9883177570093458,
+      "softSimilarity": 0.999646669823814
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 1,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9619565217391305,
+      "softSimilarity": 0.998850978955102
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 1,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9864130434782609,
+      "softSimilarity": 0.9996178073605144
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 1,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9619565217391305,
+      "softSimilarity": 0.9988734939730655
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 1,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9836956521739131,
+      "softSimilarity": 0.9995014716995773
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 2,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9630484988452656,
+      "softSimilarity": 0.9990317621225053
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 2,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9934782608695653,
+      "softSimilarity": 0.9998395027652298
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 2,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9630484988452656,
+      "softSimilarity": 0.9989979407481665
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 2,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9934782608695653,
+      "softSimilarity": 0.9997988509526201
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 3,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9608294930875576,
+      "softSimilarity": 0.9990779760486161
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 3,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9891304347826086,
+      "softSimilarity": 0.9996849726934406
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 3,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9630484988452656,
+      "softSimilarity": 0.9989979407481665
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 3,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9891304347826086,
+      "softSimilarity": 0.9996301026512043
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 4,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9721577726218097,
+      "softSimilarity": 0.9993247701370195
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 4,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9891304347826086,
+      "softSimilarity": 0.9996923622064038
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 4,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9721577726218097,
+      "softSimilarity": 0.9992922316041153
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 4,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9891304347826086,
+      "softSimilarity": 0.9996537977070185
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 5,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9721577726218097,
+      "softSimilarity": 0.9994268539410791
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 5,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9883177570093458,
+      "softSimilarity": 0.9996516646856314
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 5,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9744186046511628,
+      "softSimilarity": 0.99935656984802
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 5,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9883177570093458,
+      "softSimilarity": 0.9996010455683924
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 6,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9590163934426229,
+      "softSimilarity": 0.9986285028408288
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 6,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9789719626168224,
+      "softSimilarity": 0.9993158668350578
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 6,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9590163934426229,
+      "softSimilarity": 0.9987313901240259
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 6,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9789719626168224,
+      "softSimilarity": 0.999268081334741
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 7,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9564032697547684,
+      "softSimilarity": 0.9985204323042232
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 7,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9728260869565217,
+      "softSimilarity": 0.9991416677829735
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 7,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9564032697547684,
+      "softSimilarity": 0.9986221527051735
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 7,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9728260869565217,
+      "softSimilarity": 0.9990839602227151
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 8,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9572072072072072,
+      "softSimilarity": 0.9984774686487885
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 8,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9847826086956522,
+      "softSimilarity": 0.9995839684636145
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 8,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9594594594594594,
+      "softSimilarity": 0.9986164172480289
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 8,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9847826086956522,
+      "softSimilarity": 0.9995839684636145
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 9,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9595505617977528,
+      "softSimilarity": 0.9987987441257214
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 9,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9782608695652174,
+      "softSimilarity": 0.9994065091550144
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 9,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9595505617977528,
+      "softSimilarity": 0.9987245293597496
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 9,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9782608695652174,
+      "softSimilarity": 0.9993343847101278
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 10,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9660633484162896,
+      "softSimilarity": 0.9988317552854229
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 10,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9804347826086957,
+      "softSimilarity": 0.9994399679697167
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 10,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9683257918552036,
+      "softSimilarity": 0.998968282834362
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 10,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9804347826086957,
+      "softSimilarity": 0.9994399679697167
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 11,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9705882352941176,
+      "softSimilarity": 0.999200371512236
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 11,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9789719626168224,
+      "softSimilarity": 0.9993954702743822
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 11,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9705882352941176,
+      "softSimilarity": 0.999137724716914
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 11,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9789719626168224,
+      "softSimilarity": 0.9993293637726943
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 12,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9560185185185185,
+      "softSimilarity": 0.9989222366049915
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 12,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9789719626168224,
+      "softSimilarity": 0.9993969963042589
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 12,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9560185185185185,
+      "softSimilarity": 0.9989735268573443
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 12,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9789719626168224,
+      "softSimilarity": 0.9993782928944484
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 13,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9560185185185185,
+      "softSimilarity": 0.9989222366049915
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 13,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9702380952380952,
+      "softSimilarity": 0.9990965514230647
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 13,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9560185185185185,
+      "softSimilarity": 0.9989735268573443
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 13,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9702380952380952,
+      "softSimilarity": 0.9990663481819418
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 14,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9572072072072072,
+      "softSimilarity": 0.9985749499849742
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 14,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9836448598130841,
+      "softSimilarity": 0.9995206542446998
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 14,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9550561797752809,
+      "softSimilarity": 0.9985752621543148
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 14,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9836448598130841,
+      "softSimilarity": 0.9995654837225547
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 15,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9595505617977528,
+      "softSimilarity": 0.9988835335718282
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 15,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9761904761904762,
+      "softSimilarity": 0.9992985280915089
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 15,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9551569506726457,
+      "softSimilarity": 0.9986860461109823
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 15,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9761904761904762,
+      "softSimilarity": 0.9992147455489104
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 16,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9664694280078896,
+      "softSimilarity": 0.9991385059380461
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 16,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9789719626168224,
+      "softSimilarity": 0.9993453019055658
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 16,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9645669291338582,
+      "softSimilarity": 0.9991498646824085
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 16,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9789719626168224,
+      "softSimilarity": 0.9993873035930542
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 17,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.968503937007874,
+      "softSimilarity": 0.9993691506974555
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 17,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9789719626168224,
+      "softSimilarity": 0.9993839451745481
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 17,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9646365422396856,
+      "softSimilarity": 0.9992304244406476
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 17,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9789719626168224,
+      "softSimilarity": 0.9993181020575264
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 18,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9698375870069605,
+      "softSimilarity": 0.9992571729137112
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 18,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9836956521739131,
+      "softSimilarity": 0.9995401263859998
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 18,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9698375870069605,
+      "softSimilarity": 0.9993103159108485
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 18,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9836956521739131,
+      "softSimilarity": 0.9995251688615113
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 19,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9720930232558139,
+      "softSimilarity": 0.9993242325420992
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 19,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9821428571428571,
+      "softSimilarity": 0.9994623062253625
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 19,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9720930232558139,
+      "softSimilarity": 0.9993792941014956
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 19,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9821428571428571,
+      "softSimilarity": 0.9994444631175533
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 20,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9706546275395034,
+      "softSimilarity": 0.9989446614962737
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 20,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9891304347826086,
+      "softSimilarity": 0.9996778438737765
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 20,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9684684684684685,
+      "softSimilarity": 0.998958949312423
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 20,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9891304347826086,
+      "softSimilarity": 0.9997280694248707
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 21,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9751693002257337,
+      "softSimilarity": 0.9993098928530036
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 21,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9880952380952381,
+      "softSimilarity": 0.9996786468496248
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 21,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9707207207207207,
+      "softSimilarity": 0.9991340586623695
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 21,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9880952380952381,
+      "softSimilarity": 0.9996041173726163
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 22,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9704724409448819,
+      "softSimilarity": 0.9991864633589533
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 22,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9891304347826086,
+      "softSimilarity": 0.9996778438737765
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 22,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9685658153241651,
+      "softSimilarity": 0.999206079527061
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 22,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9891304347826086,
+      "softSimilarity": 0.9997280694248707
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 23,
+      "variant": "minimum",
+      "angle": 0,
+      "intersectionOverUnion": 0.9724950884086444,
+      "softSimilarity": 0.9994293167178233
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 23,
+      "variant": "minimum",
+      "angle": 90,
+      "intersectionOverUnion": 0.9891304347826086,
+      "softSimilarity": 0.9997264356606644
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 23,
+      "variant": "alternate",
+      "angle": 0,
+      "intersectionOverUnion": 0.9686274509803922,
+      "softSimilarity": 0.9992975125819653
+    },
+    {
+      "stage": 3,
+      "puzzleVariant": 23,
+      "variant": "alternate",
+      "angle": 90,
+      "intersectionOverUnion": 0.9891304347826086,
+      "softSimilarity": 0.9996628354367509
+    }
+  ],
+  "minIoU": 0.9385964912280702,
+  "minSoft": 0.9980483241079703
+}

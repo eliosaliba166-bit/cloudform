@@ -1,0 +1,132 @@
+### Start a fresh anonymous run
+POST http://{{host}}/booth-api/start
+Content-Type: application/json
+
+{}
+
+> {%
+client.test("Crowd run starts", function () {
+  const data = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
+  client.assert(response.status === 200 && !!data.id && !!data.secret, "Run credentials missing");
+  client.global.set("crowd_id", data.id);
+  client.global.set("crowd_secret", data.secret);
+});
+%}
+
+### Cast the first anonymous ballot
+POST http://{{host}}/booth-api/vote
+Content-Type: application/json
+
+{"id":"{{crowd_id}}","token":"11111111111111111111111111111111","cloudStyle":2,"cityStyle":5}
+
+> {%
+client.test("First ballot selects the sculpture", function () {
+  const data = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
+  client.assert(response.status === 200 && data.ballot.votes === 1 && !data.ballot.tied, "Unexpected first ballot");
+  client.assert(data.ballot.leader.cloudStyle === 2 && data.ballot.leader.cityStyle === 5, "Wrong leader");
+});
+%}
+
+### Retry after a lost response
+POST http://{{host}}/booth-api/vote
+Content-Type: application/json
+
+{"id":"{{crowd_id}}","token":"11111111111111111111111111111111","cloudStyle":2,"cityStyle":5}
+
+> {%
+client.test("Retry does not add a ballot", function () {
+  const data = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
+  client.assert(response.status === 200 && data.ballot.votes === 1, "Duplicate ballot counted");
+});
+%}
+
+### A second spectator creates a tie
+POST http://{{host}}/booth-api/vote
+Content-Type: application/json
+
+{"id":"{{crowd_id}}","token":"22222222222222222222222222222222","cloudStyle":0,"cityStyle":3}
+
+> {%
+client.test("Two choices produce a tie", function () {
+  const data = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
+  client.assert(response.status === 200 && data.ballot.votes === 2 && data.ballot.tied, "Tie missing");
+  client.global.set("tie_leader", JSON.stringify(data.ballot.leader));
+});
+%}
+
+### Repeat the tied ballot
+POST http://{{host}}/booth-api/vote
+Content-Type: application/json
+
+{"id":"{{crowd_id}}","token":"22222222222222222222222222222222","cloudStyle":0,"cityStyle":3}
+
+> {%
+client.test("Tie draw remains stable on retry", function () {
+  const data = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
+  client.assert(response.status === 200 && data.ballot.votes === 2 && data.ballot.tied, "Tie changed");
+  client.assert(JSON.stringify(data.ballot.leader) === client.global.get("tie_leader"), "Tie draw changed");
+});
+%}
+
+### A spectator changes their choice
+POST http://{{host}}/booth-api/vote
+Content-Type: application/json
+
+{"id":"{{crowd_id}}","token":"22222222222222222222222222222222","cloudStyle":2,"cityStyle":5}
+
+> {%
+client.test("Changed ballot produces a majority", function () {
+  const data = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
+  client.assert(response.status === 200 && data.ballot.votes === 2 && !data.ballot.tied, "Changed ballot counted twice");
+  client.assert(data.ballot.leader.cloudStyle === 2 && data.ballot.leader.cityStyle === 5, "Wrong majority");
+});
+%}
+
+### Invalid tokens cannot vote
+POST http://{{host}}/booth-api/vote
+Content-Type: application/json
+
+{"id":"{{crowd_id}}","token":"invalid","cloudStyle":2,"cityStyle":5}
+
+> {%
+client.test("Invalid token is rejected", function () {
+  client.assert(response.status === 409, "Expected invalid ballot conflict");
+});
+%}
+
+### Direct selection cannot override the ballot
+POST http://{{host}}/booth-api/pick
+Content-Type: application/json
+
+{"id":"{{crowd_id}}","cloudStyle":0,"cityStyle":3}
+
+> {%
+client.test("Direct selection cannot override votes", function () {
+  client.assert(response.status === 409, "Expected ballot conflict");
+});
+%}
+
+### Cancel with the private run token
+POST http://{{host}}/booth-api/cancel
+Content-Type: application/json
+Authorization: Bearer {{crowd_secret}}
+
+{"id":"{{crowd_id}}"}
+
+> {%
+client.test("Private cancellation succeeds", function () {
+  client.assert(response.status === 200, "Expected cancellation");
+});
+%}
+
+### Closed runs reject further votes
+POST http://{{host}}/booth-api/vote
+Content-Type: application/json
+
+{"id":"{{crowd_id}}","token":"11111111111111111111111111111111","cloudStyle":2,"cityStyle":5}
+
+> {%
+client.test("Closed ballot rejects votes", function () {
+  client.assert(response.status === 409, "Expected closed ballot conflict");
+});
+%}

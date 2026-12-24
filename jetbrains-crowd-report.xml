@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="30" name="IntelliJ IDEA HTTP Client">
+  <testsuite tests="30" name="jetbrains-crowd-check" failures="0" errors="0" skip="0">
+    <testcase classname="http.Start_a_fresh_anonymous_run" name="Response" time="2.431" />
+    <testcase classname="http.Start_a_fresh_anonymous_run" name="Crowd run starts" time="0.018" />
+    <testcase classname="http.Start_a_fresh_anonymous_run" name="Response Handler" time="6.701" />
+    <testcase classname="http.Cast_the_first_anonymous_ballot" name="Response" time="0.055" />
+    <testcase classname="http.Cast_the_first_anonymous_ballot" name="First ballot selects the sculpture" time="0.004" />
+    <testcase classname="http.Cast_the_first_anonymous_ballot" name="Response Handler" time="0.631" />
+    <testcase classname="http.Retry_after_a_lost_response" name="Response" time="0.023" />
+    <testcase classname="http.Retry_after_a_lost_response" name="Retry does not add a ballot" time="0.003" />
+    <testcase classname="http.Retry_after_a_lost_response" name="Response Handler" time="0.405" />
+    <testcase classname="http.A_second_spectator_creates_a_tie" name="Response" time="0.059" />
+    <testcase classname="http.A_second_spectator_creates_a_tie" name="Two choices produce a tie" time="0.019" />
+    <testcase classname="http.A_second_spectator_creates_a_tie" name="Response Handler" time="0.339" />
+    <testcase classname="http.Repeat_the_tied_ballot" name="Response" time="0.017" />
+    <testcase classname="http.Repeat_the_tied_ballot" name="Tie draw remains stable on retry" time="0.005" />
+    <testcase classname="http.Repeat_the_tied_ballot" name="Response Handler" time="0.245" />
+    <testcase classname="http.A_spectator_changes_their_choice" name="Response" time="0.016" />
+    <testcase classname="http.A_spectator_changes_their_choice" name="Changed ballot produces a majority" time="0.002" />
+    <testcase classname="http.A_spectator_changes_their_choice" name="Response Handler" time="0.274" />
+    <testcase classname="http.Invalid_tokens_cannot_vote" name="Response" time="0.014" />
+    <testcase classname="http.Invalid_tokens_cannot_vote" name="Invalid token is rejected" time="0.002" />
+    <testcase classname="http.Invalid_tokens_cannot_vote" name="Response Handler" time="0.24" />
+    <testcase classname="http.Direct_selection_cannot_override_the_ballot" name="Response" time="0.017" />
+    <testcase classname="http.Direct_selection_cannot_override_the_ballot" name="Direct selection cannot override votes" time="0.002" />
+    <testcase classname="http.Direct_selection_cannot_override_the_ballot" name="Response Handler" time="0.215" />
+    <testcase classname="http.Cancel_with_the_private_run_token" name="Response" time="0.013" />
+    <testcase classname="http.Cancel_with_the_private_run_token" name="Private cancellation succeeds" time="0.002" />
+    <testcase classname="http.Cancel_with_the_private_run_token" name="Response Handler" time="0.223" />
+    <testcase classname="http.Closed_runs_reject_further_votes" name="Response" time="0.018" />
+    <testcase classname="http.Closed_runs_reject_further_votes" name="Closed ballot rejects votes" time="0.002" />
+    <testcase classname="http.Closed_runs_reject_further_votes" name="Response Handler" time="0.219" />
+  </testsuite>
+</testsuites>
+

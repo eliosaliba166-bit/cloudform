@@ -1,0 +1,15 @@
+{
+  "name": "cloudform-shadow-gallery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local shadow sculpture mini game and booth gallery.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.cjs",
+    "booth": "node serve.cjs --booth",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

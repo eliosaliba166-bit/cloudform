@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="30" name="IntelliJ IDEA HTTP Client">
+  <testsuite tests="30" name="jetbrains-http-check" failures="1" errors="0" skip="0">
+    <testcase classname="http.Game_entry_point" name="Response" time="0.882" />
+    <testcase classname="http.Game_entry_point" name="Game page is available" time="0.028">
+      <failure type="Error" message="AssertionError: Missing same-origin frame protection&#10;  this.assert (at js-graalvm-response-handler.js:45)&#10;  :anonymous (at jetbrains-http-check.http:12)" />
+    </testcase>
+    <testcase classname="http.Game_entry_point" name="Response Handler" time="2.526" />
+    <testcase classname="http.Audience_display" name="Response" time="0.018" />
+    <testcase classname="http.Audience_display" name="Audience display is available" time="0.001" />
+    <testcase classname="http.Audience_display" name="Response Handler" time="0.266" />
+    <testcase classname="http.Game_geometry" name="Response" time="0.006" />
+    <testcase classname="http.Game_geometry" name="Geometry is served as JavaScript" time="0.001" />
+    <testcase classname="http.Game_geometry" name="Response Handler" time="0.112" />
+    <testcase classname="http.Storage_migration" name="Response" time="0.008" />
+    <testcase classname="http.Storage_migration" name="Storage migration is available" time="0.003" />
+    <testcase classname="http.Storage_migration" name="Response Handler" time="0.123" />
+    <testcase classname="http.Original_stage_artwork" name="Response" time="0.01" />
+    <testcase classname="http.Original_stage_artwork" name="Stage artwork is served as SVG" time="0.002" />
+    <testcase classname="http.Original_stage_artwork" name="Response Handler" time="0.199" />
+    <testcase classname="http.Unknown_files_remain_inaccessible" name="Response" time="0.009" />
+    <testcase classname="http.Unknown_files_remain_inaccessible" name="Unknown files are rejected" time="0.001" />
+    <testcase classname="http.Unknown_files_remain_inaccessible" name="Response Handler" time="0.131" />
+    <testcase classname="http.Interaction_script_is_served" name="Response" time="0.019" />
+    <testcase classname="http.Interaction_script_is_served" name="Interaction script is available" time="0.003" />
+    <testcase classname="http.Interaction_script_is_served" name="Response Handler" time="0.194" />
+    <testcase classname="http.Source_and_local_notes_stay_outside_the_served_allowlist" name="Response" time="0.011" />
+    <testcase classname="http.Source_and_local_notes_stay_outside_the_served_allowlist" name="Development files are not served" time="0.001" />
+    <testcase classname="http.Source_and_local_notes_stay_outside_the_served_allowlist" name="Response Handler" time="0.129" />
+    <testcase classname="http.Head_requests_support_local_health_checks" name="Response" time="0.009" />
+    <testcase classname="http.Head_requests_support_local_health_checks" name="HEAD returns the page metadata" time="0.002" />
+    <testcase classname="http.Head_requests_support_local_health_checks" name="Response Handler" time="0.122" />
+    <testcase classname="http.The_booth_server_is_read-only" name="Response" time="0.007" />
+    <testcase classname="http.The_booth_server_is_read-only" name="Write methods are rejected" time="0.002" />
+    <testcase classname="http.The_booth_server_is_read-only" name="Response Handler" time="0.123" />
+  </testsuite>
+</testsuites>
+

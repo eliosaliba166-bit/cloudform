@@ -1,0 +1,12 @@
+{
+  "tool": "PyCharm Community 2024.1.4",
+  "scope": "Targeted command-line inspection of the independent Python STL audit and tests",
+  "files": {
+    "verify_stl.py": "2F7220E04B6BDCA83FEFE45F35FE5E27F2B4438F5A2F70D7EE6229D7F5AE5659",
+    "test_verify_stl.py": "1CD4D0A4823C797F1B8EE5FBD75CD0664A397097F3E2FB31DA5C3B980D4CE3BE"
+  },
+  "format": "Formatter ran on both files; hashes unchanged",
+  "control": "Deliberately unresolved name detected in separate control file",
+  "productFindings": 0,
+  "limitations": "No project interpreter was configured for inspection; IDE indexing errors were logged. Tests ran separately with Python."
+}

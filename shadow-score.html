@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#192e54"><title>Cloudform · Shadow choreography</title>
+<link rel="stylesheet" href="shadow-score.css">
+<script defer src="geometry.js"></script><script defer src="surface.js"></script><script defer src="mesh.js"></script><script defer src="software.js"></script>
+<script defer src="fold-card.js"></script><script defer src="shadow-score.js"></script><script defer src="shadow-score-ui.js"></script>
+</head><body><header><a id="backGame" href="index.html">← Shadow gallery</a><span>CLOUDFORM / PLAY LAB</span></header>
+<main><div class="eyebrow">SHADOW STUDY / 08 SECONDS</div><h1>Shadow choreography</h1>
+<p>Follow a moving shadow, lead a partner through one live, or record a movement for the next visitor.</p>
+<div class="toolbar"><label for="piece">Sculpture</label><select id="piece"><option value="0">Cloud &amp; trophy</option><option value="3">Twin spires</option><option value="7">Art deco heights</option></select>
+<button id="nextExample" type="button">Next example</button><button id="play" type="button">Follow shadow</button>
+<button id="record" type="button">Record a movement</button><button id="playTogether" type="button">Start live two-player</button>
+<button id="stop" type="button" disabled>Stop</button></div>
+<section class="duet-ready" id="duet" hidden aria-labelledby="duetTitle"><div class="eyebrow">LIVE DUET SETUP</div>
+<h2 id="duetTitle">Choose your roles</h2><p>The leader moves the target with A and D. The follower matches its shadow with the arrow keys. Both can use sliders on touch screens. Start when both are ready.</p></section>
+<section class="stage" aria-label="Shadow performance">
+<figure><figcaption><b>01</b> Target shadow</figcaption><canvas id="target" width="320" height="250" role="img" aria-label="Target shadow"></canvas></figure>
+<figure><figcaption><b>02</b> Your sculpture</figcaption><canvas id="sculpture" width="420" height="250" role="img" aria-label="Your rotating sculpture"></canvas></figure>
+<figure><figcaption><b>03</b> Your shadow</figcaption><canvas id="live" width="320" height="250" role="img" aria-label="Your current shadow"></canvas></figure></section>
+<section class="controls" aria-label="Rotation controls"><label for="turn"><span id="turnLabel">Turn sculpture</span> <output id="degrees">0°</output></label>
+<div class="turn-row"><button id="left" aria-label="Turn left five degrees">−</button><input id="turn" type="range" min="0" max="359" value="0"><button id="right" aria-label="Turn right five degrees">+</button></div>
+<p>Drag the sculpture, use the slider or press the arrow keys on the slider.</p></section>
+<section class="controls leader" id="liveControls" aria-label="Leader rotation controls" hidden>
+<label for="leadTurn">Leader’s sculpture <output id="leadDegrees">0°</output></label>
+<div class="turn-row"><button id="leadLeft" aria-label="Leader turns left">−</button><input id="leadTurn" type="range" min="0" max="359" value="0"><button id="leadRight" aria-label="Leader turns right">+</button></div>
+<p>Leader uses A and D. Follower uses left and right arrows. On touch screens, each player can move their own slider.</p></section>
+<section class="session"><div class="meter"><span id="modeLabel">Ready to follow</span><strong id="match">—</strong></div>
+<progress id="time" max="8000" value="0" aria-label="Performance progress"></progress>
+<figure class="trace"><figcaption>Movement score <span>Turn over time</span></figcaption>
+<svg viewBox="0 0 640 94" role="img" aria-label="Movement path from start to finish">
+<path d="M8 16H632M8 46H632M8 76H632" class="trace-grid"/><path id="tracePath" class="trace-path"/>
+<path id="traceCursor" class="trace-cursor"/></svg></figure>
+<label class="speed-label" for="speed">Playback speed</label> <select id="speed"><option value="1">Normal · 8 seconds</option><option value="2">Slow practice · 16 seconds</option></select>
+<p id="status" role="status">Start when you are ready. The target moves for eight seconds.</p></section>
+<section class="share"><h2>Share a movement</h2><p>Record eight seconds of turning, then copy the code for another visitor.</p>
+<label for="code">Movement code</label><div class="code-row"><input id="code" maxlength="160" placeholder="Paste a cfm1 code"><button id="load" type="button">Load code</button><button id="copy" type="button" disabled>Copy code</button></div>
+<p id="shareStatus" role="status"></p></section></main></body></html>

@@ -1,0 +1,118 @@
+### Check the explicitly enabled local booth
+GET http://{{host}}/booth-api/status
+
+> {%
+client.test("Shared booth protocol is available", function () {
+  const data = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
+  client.assert(response.status === 200 && data.enabled && data.version === 1, "Expected booth protocol 1");
+  client.assert(response.headers.valueOf("Cache-Control") === "no-store", "Booth data must not be cached");
+});
+%}
+
+### The live board includes its local assets
+GET http://{{host}}/booth.html
+
+> {%
+client.test("Live board is available", function () {
+  const html = String(response.body);
+  client.assert(response.status === 200 && html.includes('id="runSelect"'), "Missing live run selector");
+  client.assert(html.includes('src="booth-board.js"') && html.includes('href="booth.css"'), "Missing board assets");
+});
+%}
+
+### Create an anonymous run
+POST http://{{host}}/booth-api/start
+Content-Type: application/json
+
+{}
+
+> {%
+client.test("Run has a public label and private token", function () {
+  const data = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
+  client.assert(response.status === 200 && !!data.id && !!data.secret && !!data.label, "Incomplete run");
+  client.global.set("run_id", data.id);
+  client.global.set("run_secret", data.secret);
+});
+%}
+
+### Public board exposes the run without its token
+GET http://{{host}}/booth-api/state
+
+> {%
+client.test("Public state includes the active run", function () {
+  const data = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
+  client.assert(response.status === 200 && data.active.some(r => r.id === client.global.get("run_id")), "Missing run");
+  client.assert(!String(response.body).includes(client.global.get("run_secret")), "Token leaked");
+});
+%}
+
+### A spectator sends one bounded design
+POST http://{{host}}/booth-api/pick
+Content-Type: application/json
+
+{"id":"{{run_id}}","cloudStyle":2,"cityStyle":5}
+
+> {%
+client.test("Spectator design is accepted", function () {
+  client.assert(response.status === 200, "Expected accepted design");
+});
+%}
+
+### The player retrieves the design with the private token
+GET http://{{host}}/booth-api/run
+Authorization: Bearer {{run_secret}}
+
+> {%
+client.test("Player receives the chosen design", function () {
+  const data = typeof response.body === "string" ? JSON.parse(response.body) : response.body;
+  client.assert(response.status === 200 && data.pick.cloudStyle === 2 && data.pick.cityStyle === 5, "Wrong design");
+});
+%}
+
+### A second design cannot replace the first
+POST http://{{host}}/booth-api/pick
+Content-Type: application/json
+
+{"id":"{{run_id}}","cloudStyle":0,"cityStyle":3}
+
+> {%
+client.test("Duplicate design is rejected", function () {
+  client.assert(response.status === 409, "Expected conflict");
+});
+%}
+
+### The player records the first valid view
+POST http://{{host}}/booth-api/progress
+Content-Type: application/json
+Authorization: Bearer {{run_secret}}
+
+{"id":"{{run_id}}","pin":17000}
+
+> {%
+client.test("First view is recorded", function () {
+  client.assert(response.status === 200, "Expected valid first view");
+});
+%}
+
+### Cancel the run
+POST http://{{host}}/booth-api/cancel
+Content-Type: application/json
+Authorization: Bearer {{run_secret}}
+
+{"id":"{{run_id}}"}
+
+> {%
+client.test("Run cancellation succeeds", function () {
+  client.assert(response.status === 200, "Expected cancellation");
+});
+%}
+
+### The token cannot be reused
+GET http://{{host}}/booth-api/run
+Authorization: Bearer {{run_secret}}
+
+> {%
+client.test("Cancelled run is inaccessible", function () {
+  client.assert(response.status === 404, "Expected expired run");
+});
+%}

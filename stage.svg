@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="line" x2="0" y2="1">
+      <stop stop-color="#d8e6ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#b2c9f5" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#83a6e4" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#101d42" stop-opacity=".34"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#line)" stroke-width="1.3">
+    <path d="M64 432V218C64 112 177 56 365 56S667 112 667 218V432"/>
+    <path d="M76 430V220C76 119 185 68 365 68S654 119 654 220V430"/>
+    <path d="M91 425V223C91 132 195 83 365 83S640 132 640 223V425" stroke-dasharray="3 7"/>
+    <path d="M64 218h27m-27 22h27m-27 22h27m-27 22h27m-27 22h27m-27 22h27m-27 22h27m-27 22h27m-27 22h27
+      M640 218h27m-27 22h27m-27 22h27m-27 22h27m-27 22h27m-27 22h27m-27 22h27m-27 22h27m-27 22h27"/>
+    <path d="M365 56v24m-10-12h20M64 218h27m549 0h27"/>
+  </g>
+  <path d="M0 435Q365 407 730 435L960 473V540H0Z" fill="url(#floor)"/>
+  <g fill="none" stroke="#a9c4f2" stroke-opacity=".12" stroke-width="1">
+    <path d="M0 454Q365 423 747 454M0 478Q365 446 810 478M0 507Q365 477 900 507"/>
+    <path d="M130 540l107-112m12 112 48-115m68 115V423m116 117-49-115m165 115L494 428m233 112L551 433"/>
+  </g>
+  <g fill="none" stroke="#efc58f" stroke-opacity=".5" stroke-width="1.5">
+    <path d="M57 205v-12h12m590 0h12v12M57 418v12h12m590 0h12v-12"/>
+  </g>
+</svg>

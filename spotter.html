@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#203765">
+    <title>Cloudform · Spotter screen</title>
+    <link rel="stylesheet" href="display.css">
+    <script defer src="geometry.js"></script>
+    <script defer src="spotter.js"></script>
+</head>
+<body>
+<header>
+    <div class="brand"><span class="mark">◇</span>
+        <div><strong>Cloudform</strong><small>SPOTTER SCREEN</small></div>
+    </div>
+    <button id="fullscreen">Full screen</button>
+</header>
+<main class="spotter-main">
+    <section class="spotter-stage">
+        <span class="eyebrow">PARTNER VIEW</span>
+        <h1>Call the shadow.</h1>
+        <p id="spotterStatus">Waiting for the operator to start.</p>
+        <div class="spotter-views">
+            <figure>
+                <canvas id="spotterTarget" width="420" height="420" role="img"
+                        aria-label="Cloud target shadow"></canvas>
+                <figcaption id="spotterTargetName">Target / Cloud</figcaption>
+            </figure>
+            <span aria-hidden="true">→</span>
+            <figure>
+                <canvas id="spotterLive" width="420" height="420" role="img" aria-label="Live shadow"></canvas>
+                <figcaption>Live shadow</figcaption>
+            </figure>
+        </div>
+        <p id="spotterCue" class="spotter-cue">Wait for the round</p>
+        <span id="spokenCue" class="visually-hidden" role="status" aria-live="polite"></span>
+        <p>Ask your partner to turn slowly. Call “Pin” when the cue appears.</p>
+    </section>
+</main>
+<footer>Cloudform · Use a second display with the same computer and browser profile</footer>
+</body>
+</html>

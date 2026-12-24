@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="45" name="IntelliJ IDEA HTTP Client">
+  <testsuite tests="45" name="jetbrains-http-check" failures="1" errors="0" skip="0">
+    <testcase classname="http.Game_entry_point" name="Response" time="0.766" />
+    <testcase classname="http.Game_entry_point" name="Game page is available" time="0.214" />
+    <testcase classname="http.Game_entry_point" name="Response Handler" time="2.889" />
+    <testcase classname="http.Audience_display" name="Response" time="0.008" />
+    <testcase classname="http.Audience_display" name="Audience display is available" time="0.013" />
+    <testcase classname="http.Audience_display" name="Response Handler" time="0.337" />
+    <testcase classname="http.Game_geometry" name="Response" time="0.016" />
+    <testcase classname="http.Game_geometry" name="Geometry is served as JavaScript" time="0.003" />
+    <testcase classname="http.Game_geometry" name="Response Handler" time="0.26" />
+    <testcase classname="http.Circuit_geometry_and_course_contract" name="Response" time="0.016" />
+    <testcase classname="http.Circuit_geometry_and_course_contract" name="Served circuit validates poses and separates courses" time="3.457" />
+    <testcase classname="http.Circuit_geometry_and_course_contract" name="Response Handler" time="3.709" />
+    <testcase classname="http.Matchday_poster_progress_contract" name="Response" time="0.01" />
+    <testcase classname="http.Matchday_poster_progress_contract" name="Served poster tracks exact saved pairs" time="0.022" />
+    <testcase classname="http.Matchday_poster_progress_contract" name="Response Handler" time="0.139" />
+    <testcase classname="http.Sculpture_export_contract" name="Response" time="0.011" />
+    <testcase classname="http.Sculpture_export_contract" name="Sculpture export produces a closed binary STL" time="0.078" />
+    <testcase classname="http.Sculpture_export_contract" name="Response Handler" time="0.207" />
+    <testcase classname="http.Personal_replay_contract" name="Response" time="0.01" />
+    <testcase classname="http.Personal_replay_contract" name="Served replay preserves travel and pinned views" time="0.019" />
+    <testcase classname="http.Personal_replay_contract" name="Response Handler" time="0.14" />
+    <testcase classname="http.Unknown_files_remain_inaccessible" name="Response" time="0.008" />
+    <testcase classname="http.Unknown_files_remain_inaccessible" name="Unknown files are rejected" time="0.002" />
+    <testcase classname="http.Unknown_files_remain_inaccessible" name="Response Handler" time="0.125" />
+    <testcase classname="http.Interaction_script_is_served" name="Response" time="0.03" />
+    <testcase classname="http.Interaction_script_is_served" name="Interaction script is available" time="0.01" />
+    <testcase classname="http.Interaction_script_is_served" name="Response Handler" time="0.115" />
+    <testcase classname="http.Source_and_local_notes_stay_outside_the_served_allowlist" name="Response" time="0.011" />
+    <testcase classname="http.Source_and_local_notes_stay_outside_the_served_allowlist" name="Development files are not served" time="0.002" />
+    <testcase classname="http.Source_and_local_notes_stay_outside_the_served_allowlist" name="Response Handler" time="0.114" />
+    <testcase classname="http.Personal_print_renderer_is_served" name="Response" time="0.009" />
+    <testcase classname="http.Personal_print_renderer_is_served" name="Print renderer is available" time="0.003" />
+    <testcase classname="http.Personal_print_renderer_is_served" name="Response Handler" time="0.115" />
+    <testcase classname="http.Head_requests_support_local_worker_health_checks" name="Response" time="0.009" />
+    <testcase classname="http.Head_requests_support_local_worker_health_checks" name="HEAD returns the sculpture worker metadata" time="0.002" />
+    <testcase classname="http.Head_requests_support_local_worker_health_checks" name="Response Handler" time="0.102" />
+    <testcase classname="http.The_booth_server_is_read-only" name="Response" time="0.009" />
+    <testcase classname="http.The_booth_server_is_read-only" name="Write methods are rejected" time="0.002" />
+    <testcase classname="http.The_booth_server_is_read-only" name="Response Handler" time="0.137" />
+    <testcase classname="http.Partner_repair_geometry" name="Response" time="0.01" />
+    <testcase classname="http.Partner_repair_geometry" name="Repair geometry builds a compatible two-view puzzle" time="0.547" />
+    <testcase classname="http.Partner_repair_geometry" name="Response Handler" time="0.657" />
+    <testcase classname="http.Partner_handoff_and_reveal_contract" name="Response" time="0.011" />
+    <testcase classname="http.Partner_handoff_and_reveal_contract" name="Private views stay separate until a valid repair is checked" time="0.083">
+      <failure type="Error" message="AssertionError: Conflicting views must stay unsolved&#10;  this.assert (at js-graalvm-response-handler.js:45)&#10;  :anonymous (at source\product\jetbrains-http-check.http:28)" />
+    </testcase>
+    <testcase classname="http.Partner_handoff_and_reveal_contract" name="Response Handler" time="0.162" />
+  </testsuite>
+</testsuites>
+
+

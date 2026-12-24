@@ -1,0 +1,345 @@
+{
+  "backend": "isolated Chrome software WebGL",
+  "pieces": 12,
+  "readbacks": 48,
+  "minSoftProjection": 0.9901492602455317,
+  "minTarget": 0.9066666666666666,
+  "rows": [
+    {
+      "piece": 0,
+      "angle": 0,
+      "projection": 0.9889336016096579,
+      "softProjection": 0.9996038993051489,
+      "target": 0.9889336016096579
+    },
+    {
+      "piece": 0,
+      "angle": 45,
+      "projection": 0.9544364508393285,
+      "softProjection": 0.9962464178865187,
+      "target": null
+    },
+    {
+      "piece": 0,
+      "angle": 90,
+      "projection": 0.9153225806451613,
+      "softProjection": 0.9906127321555784,
+      "target": 0.9153225806451613
+    },
+    {
+      "piece": 0,
+      "angle": 135,
+      "projection": 0.954983922829582,
+      "softProjection": 0.9962812185405164,
+      "target": null
+    },
+    {
+      "piece": 1,
+      "angle": 0,
+      "projection": 0.9871541501976284,
+      "softProjection": 0.9995356989824538,
+      "target": 0.9871541501976284
+    },
+    {
+      "piece": 1,
+      "angle": 45,
+      "projection": 0.9599037690457097,
+      "softProjection": 0.9966129722101424,
+      "target": null
+    },
+    {
+      "piece": 1,
+      "angle": 90,
+      "projection": 0.9146341463414634,
+      "softProjection": 0.9905410361062187,
+      "target": 0.9146341463414634
+    },
+    {
+      "piece": 1,
+      "angle": 135,
+      "projection": 0.9584,
+      "softProjection": 0.9964502031210698,
+      "target": null
+    },
+    {
+      "piece": 2,
+      "angle": 0,
+      "projection": 0.9892996108949417,
+      "softProjection": 0.9997310294832038,
+      "target": 0.9892996108949417
+    },
+    {
+      "piece": 2,
+      "angle": 45,
+      "projection": 0.9578025477707006,
+      "softProjection": 0.9966062516222932,
+      "target": null
+    },
+    {
+      "piece": 2,
+      "angle": 90,
+      "projection": 0.9151846785225718,
+      "softProjection": 0.9906365117365994,
+      "target": 0.9151846785225718
+    },
+    {
+      "piece": 2,
+      "angle": 135,
+      "projection": 0.9569377990430622,
+      "softProjection": 0.9965154232705002,
+      "target": null
+    },
+    {
+      "piece": 3,
+      "angle": 0,
+      "projection": 0.989648033126294,
+      "softProjection": 0.9996121790462564,
+      "target": 0.989648033126294
+    },
+    {
+      "piece": 3,
+      "angle": 45,
+      "projection": 0.9514866979655712,
+      "softProjection": 0.9963189347767601,
+      "target": null
+    },
+    {
+      "piece": 3,
+      "angle": 90,
+      "projection": 0.9066666666666666,
+      "softProjection": 0.9901492602455317,
+      "target": 0.9066666666666666
+    },
+    {
+      "piece": 3,
+      "angle": 135,
+      "projection": 0.9454828660436138,
+      "softProjection": 0.9957388639963629,
+      "target": null
+    },
+    {
+      "piece": 4,
+      "angle": 0,
+      "projection": 0.9907502569373073,
+      "softProjection": 0.9997060476152274,
+      "target": 0.9907502569373073
+    },
+    {
+      "piece": 4,
+      "angle": 45,
+      "projection": 0.9450199203187251,
+      "softProjection": 0.9955831706735893,
+      "target": null
+    },
+    {
+      "piece": 4,
+      "angle": 90,
+      "projection": 0.9081225033288948,
+      "softProjection": 0.9903599591954023,
+      "target": 0.9081225033288948
+    },
+    {
+      "piece": 4,
+      "angle": 135,
+      "projection": 0.9427662957074722,
+      "softProjection": 0.9955824046484544,
+      "target": null
+    },
+    {
+      "piece": 5,
+      "angle": 0,
+      "projection": 0.9898063200815495,
+      "softProjection": 0.9997166401487372,
+      "target": 0.9898063200815495
+    },
+    {
+      "piece": 5,
+      "angle": 45,
+      "projection": 0.9434571890145396,
+      "softProjection": 0.995558574898759,
+      "target": null
+    },
+    {
+      "piece": 5,
+      "angle": 90,
+      "projection": 0.9096945551128818,
+      "softProjection": 0.9905071784907715,
+      "target": 0.9096945551128818
+    },
+    {
+      "piece": 5,
+      "angle": 135,
+      "projection": 0.9426957223567393,
+      "softProjection": 0.9954157061945861,
+      "target": null
+    },
+    {
+      "piece": 6,
+      "angle": 0,
+      "projection": 0.9878665318503539,
+      "softProjection": 0.9996830314845262,
+      "target": 0.9878665318503539
+    },
+    {
+      "piece": 6,
+      "angle": 45,
+      "projection": 0.9540133779264214,
+      "softProjection": 0.9963351762054644,
+      "target": null
+    },
+    {
+      "piece": 6,
+      "angle": 90,
+      "projection": 0.9185082872928176,
+      "softProjection": 0.9911007429290871,
+      "target": 0.9185082872928176
+    },
+    {
+      "piece": 6,
+      "angle": 135,
+      "projection": 0.9481481481481482,
+      "softProjection": 0.9960127557550534,
+      "target": null
+    },
+    {
+      "piece": 7,
+      "angle": 0,
+      "projection": 0.9918032786885246,
+      "softProjection": 0.9998063862569734,
+      "target": 0.9918032786885246
+    },
+    {
+      "piece": 7,
+      "angle": 45,
+      "projection": 0.9503784693019344,
+      "softProjection": 0.9959721187107866,
+      "target": null
+    },
+    {
+      "piece": 7,
+      "angle": 90,
+      "projection": 0.9185082872928176,
+      "softProjection": 0.9910105152031335,
+      "target": 0.9185082872928176
+    },
+    {
+      "piece": 7,
+      "angle": 135,
+      "projection": 0.9396694214876034,
+      "softProjection": 0.995472417114806,
+      "target": null
+    },
+    {
+      "piece": 8,
+      "angle": 0,
+      "projection": 0.9885892116182573,
+      "softProjection": 0.9995909001987059,
+      "target": 0.9885892116182573
+    },
+    {
+      "piece": 8,
+      "angle": 45,
+      "projection": 0.9472789115646258,
+      "softProjection": 0.9959843612289774,
+      "target": null
+    },
+    {
+      "piece": 8,
+      "angle": 90,
+      "projection": 0.9197786998616874,
+      "softProjection": 0.9911006865226317,
+      "target": 0.9197786998616874
+    },
+    {
+      "piece": 8,
+      "angle": 135,
+      "projection": 0.9413243922883487,
+      "softProjection": 0.9953400026485092,
+      "target": null
+    },
+    {
+      "piece": 9,
+      "angle": 0,
+      "projection": 0.991106719367589,
+      "softProjection": 0.999732453189267,
+      "target": 0.991106719367589
+    },
+    {
+      "piece": 9,
+      "angle": 45,
+      "projection": 0.9568835098335855,
+      "softProjection": 0.997098519843185,
+      "target": null
+    },
+    {
+      "piece": 9,
+      "angle": 90,
+      "projection": 0.9614873837981408,
+      "softProjection": 0.996162244275025,
+      "target": 0.9614873837981408
+    },
+    {
+      "piece": 9,
+      "angle": 135,
+      "projection": 0.9591527987897126,
+      "softProjection": 0.9973151093312738,
+      "target": null
+    },
+    {
+      "piece": 10,
+      "angle": 0,
+      "projection": 0.988056460369164,
+      "softProjection": 0.9997870919762976,
+      "target": 0.988056460369164
+    },
+    {
+      "piece": 10,
+      "angle": 45,
+      "projection": 0.9783549783549783,
+      "softProjection": 0.9989325892818196,
+      "target": null
+    },
+    {
+      "piece": 10,
+      "angle": 90,
+      "projection": 0.9856230031948882,
+      "softProjection": 0.9994156846479901,
+      "target": 0.9856230031948882
+    },
+    {
+      "piece": 10,
+      "angle": 135,
+      "projection": 0.9765625,
+      "softProjection": 0.9988174209781128,
+      "target": null
+    },
+    {
+      "piece": 11,
+      "angle": 0,
+      "projection": 0.9905362776025236,
+      "softProjection": 0.9997824565301973,
+      "target": 0.9905362776025236
+    },
+    {
+      "piece": 11,
+      "angle": 45,
+      "projection": 0.9612842304060434,
+      "softProjection": 0.9982115323933807,
+      "target": null
+    },
+    {
+      "piece": 11,
+      "angle": 90,
+      "projection": 0.9698924731182795,
+      "softProjection": 0.9986433435914536,
+      "target": 0.9698924731182795
+    },
+    {
+      "piece": 11,
+      "angle": 135,
+      "projection": 0.9575070821529745,
+      "softProjection": 0.9979431370602213,
+      "target": null
+    }
+  ]
+}

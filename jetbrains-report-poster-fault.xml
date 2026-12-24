@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="39" name="IntelliJ IDEA HTTP Client">
+  <testsuite tests="39" name="jetbrains-http-check" failures="1" errors="0" skip="0">
+    <testcase classname="http.Game_entry_point" name="Response" time="1.776" />
+    <testcase classname="http.Game_entry_point" name="Game page is available" time="0.448" />
+    <testcase classname="http.Game_entry_point" name="Response Handler" time="6.099" />
+    <testcase classname="http.Audience_display" name="Response" time="0.043" />
+    <testcase classname="http.Audience_display" name="Audience display is available" time="0.013" />
+    <testcase classname="http.Audience_display" name="Response Handler" time="0.5" />
+    <testcase classname="http.Game_geometry" name="Response" time="0.02" />
+    <testcase classname="http.Game_geometry" name="Geometry is served as JavaScript" time="0.005" />
+    <testcase classname="http.Game_geometry" name="Response Handler" time="0.395" />
+    <testcase classname="http.Circuit_geometry_and_course_contract" name="Response" time="0.019" />
+    <testcase classname="http.Circuit_geometry_and_course_contract" name="Served circuit validates poses and separates courses" time="6.305" />
+    <testcase classname="http.Circuit_geometry_and_course_contract" name="Response Handler" time="6.591" />
+    <testcase classname="http.Matchday_poster_progress_contract" name="Response" time="0.022" />
+    <testcase classname="http.Matchday_poster_progress_contract" name="Served poster tracks exact saved pairs" time="0.072">
+      <failure type="Error" message="AssertionError: Only exact saved pairs count&#10;  this.assert (at js-graalvm-response-handler.js:45)&#10;  :anonymous (at jetbrains-http-check.http:14)" />
+    </testcase>
+    <testcase classname="http.Matchday_poster_progress_contract" name="Response Handler" time="0.348" />
+    <testcase classname="http.Storage_migration" name="Response" time="0.016" />
+    <testcase classname="http.Storage_migration" name="Storage migration is available" time="0.003" />
+    <testcase classname="http.Storage_migration" name="Response Handler" time="0.232" />
+    <testcase classname="http.Original_stage_artwork" name="Response" time="0.015" />
+    <testcase classname="http.Original_stage_artwork" name="Stage artwork is served as SVG" time="0.005" />
+    <testcase classname="http.Original_stage_artwork" name="Response Handler" time="0.308" />
+    <testcase classname="http.Unknown_files_remain_inaccessible" name="Response" time="0.011" />
+    <testcase classname="http.Unknown_files_remain_inaccessible" name="Unknown files are rejected" time="0.003" />
+    <testcase classname="http.Unknown_files_remain_inaccessible" name="Response Handler" time="0.183" />
+    <testcase classname="http.Interaction_script_is_served" name="Response" time="0.065" />
+    <testcase classname="http.Interaction_script_is_served" name="Interaction script is available" time="0.026" />
+    <testcase classname="http.Interaction_script_is_served" name="Response Handler" time="0.246" />
+    <testcase classname="http.Source_and_local_notes_stay_outside_the_served_allowlist" name="Response" time="0.028" />
+    <testcase classname="http.Source_and_local_notes_stay_outside_the_served_allowlist" name="Development files are not served" time="0.001" />
+    <testcase classname="http.Source_and_local_notes_stay_outside_the_served_allowlist" name="Response Handler" time="0.171" />
+    <testcase classname="http.Personal_print_renderer_is_served" name="Response" time="0.017" />
+    <testcase classname="http.Personal_print_renderer_is_served" name="Print renderer is available" time="0.002" />
+    <testcase classname="http.Personal_print_renderer_is_served" name="Response Handler" time="0.182" />
+    <testcase classname="http.Head_requests_support_local_health_checks" name="Response" time="0.016" />
+    <testcase classname="http.Head_requests_support_local_health_checks" name="HEAD returns the page metadata" time="0.001" />
+    <testcase classname="http.Head_requests_support_local_health_checks" name="Response Handler" time="0.174" />
+    <testcase classname="http.The_booth_server_is_read-only" name="Response" time="0.023" />
+    <testcase classname="http.The_booth_server_is_read-only" name="Write methods are rejected" time="0.002" />
+    <testcase classname="http.The_booth_server_is_read-only" name="Response Handler" time="0.198" />
+  </testsuite>
+</testsuites>
+

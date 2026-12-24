@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#192e54">
+  <title>Cloudform · Live booth</title>
+  <link rel="stylesheet" href="booth.css">
+  <script defer src="geometry.js"></script>
+  <script defer src="surface.js"></script>
+  <script defer src="mesh.js"></script>
+  <script defer src="software.js"></script>
+  <script defer src="audience-pick.js"></script>
+  <script defer src="fold-card.js"></script>
+  <script defer src="booth-wall.js"></script>
+  <script defer src="booth-client.js"></script>
+  <script defer src="booth-preview.js"></script>
+  <script defer src="booth-board.js"></script>
+</head>
+<body>
+  <header><a href="index.html" class="brand"><span aria-hidden="true">◇</span> Cloudform</a><span>SHADOW GALLERY</span></header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><i></i> LIVE BOOTH</div>
+      <h1>The booth is playing.</h1>
+      <p>Watch the shared standings or design the next sculpture for a player on this network.</p>
+      <a id="wallLink" href="#cloudWall" hidden>See the shared cloud wall ↓</a>
+    </section>
+    <p id="connection" class="connection" role="status">Connecting to the local booth…</p>
+    <div class="layout">
+      <section class="panel" aria-labelledby="standTitle">
+        <div class="eyebrow">01 / SHARED SPRINT</div>
+        <h2 id="standTitle">Booth standings</h2>
+        <section class="sculpture-preview" aria-labelledby="previewTitle">
+          <h3 id="previewTitle">Your sculpture preview</h3>
+          <canvas id="ballotPreview" width="520" height="290" role="img" aria-label="Three-dimensional preview of your selected sculpture"></canvas>
+          <div class="preview-shadows"><figure><svg id="previewCloud" viewBox="0 0 49 49" aria-hidden="true"><path/></svg><figcaption>Cloud</figcaption></figure>
+            <figure><svg id="previewCity" viewBox="0 0 49 49" aria-hidden="true"><path/></svg><figcaption id="previewCityLabel">Trophy</figcaption></figure></div>
+          <p id="previewStatus" role="status">Choose two shapes to preview the next sculpture.</p>
+        </section>
+        <p>Same cloud and trophy course. Times are measured by the booth server.</p>
+        <label class="witness-filter"><input id="witnessOnly" type="checkbox"> Show host-witnessed runs only</label>
+        <p class="witness-note">The host can mark a run after observing it. Unmarked runs are unverified.</p>
+        <ol id="standings" class="standings"></ol>
+        <p id="emptyStandings" class="empty">No completed sprints yet.</p>
+        <h3>Recent crowd choices</h3>
+        <ul id="crowdHistory" class="standings"></ul><p id="emptyCrowd" class="empty">No crowd choices yet.</p>
+      </section>
+      <section class="panel" aria-labelledby="designTitle">
+        <div class="eyebrow">02 / AUDIENCE STUDIO</div>
+        <h2 id="designTitle">Design the next piece</h2>
+        <p>Choose a live run and combine two shapes. Spectators can vote for the next sculpture while the player finishes.</p>
+        <label class="run-label" for="runSelect">Live run</label>
+        <select id="runSelect" disabled><option>No active runs</option></select>
+        <p id="runProgress" role="status" aria-live="polite"></p>
+        <form id="designForm" hidden>
+          <fieldset><legend>1 / Cloud shape</legend><div class="choices" id="cloudChoices"></div></fieldset>
+          <fieldset><legend>2 / Second shape</legend><div class="choices" id="cityChoices"></div></fieldset>
+          <p class="ballot-status" id="ballotStatus" role="status" aria-live="polite"></p>
+          <div class="ballot-actions"><button id="sendVote" type="submit">Cast crowd vote</button>
+            <button id="sendDesign" type="submit">Send one design</button></div>
+          <p class="ballot-help">Votes close when the player finishes. The most votes wins. Ties use a consistent draw for each run. This tab can change its anonymous vote. Voters are unverified.</p>
+        </form>
+        <p id="designStatus" role="status" aria-live="polite">Start a shared sprint on a player device to enable choices.</p>
+      </section>
+    </div>
+    <section class="panel cloud-wall" id="cloudWall" aria-labelledby="wallTitle" hidden>
+      <div class="wall-copy"><div class="eyebrow">03 / SHARED ARTWORK</div>
+        <h2 id="wallTitle">The cloud wall</h2>
+        <p>Each completed run with an audience design adds its pair to the wall. Collect all nine combinations together.</p>
+        <p id="wallProgress" class="ballot-status" role="status"></p>
+        <button id="saveWall" type="button">Save wall · SVG</button>
+        <p class="witness-note">The wall resets when the host stops the server.</p>
+      </div>
+      <div id="wallArt" class="wall-art"></div>
+    </section>
+    <p class="foot">Local event network · Anonymous run labels · Scores and designs reset when the server stops.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#203765">
+    <title>Cloudform — Audience display</title>
+    <link rel="stylesheet" href="display.css">
+    <script defer src="geometry.js"></script>
+    <script defer src="fold-card.js"></script>
+    <script defer src="surface.js"></script>
+    <script defer src="mesh.js"></script>
+    <script defer src="software.js"></script>
+    <script defer src="installation.js"></script>
+    <script defer src="records.js"></script>
+    <script defer src="duel.js"></script>
+    <script defer src="audience-pick.js"></script>
+    <script defer src="shadow-repair.js"></script>
+    <script defer src="light-card.js"></script>
+    <script defer src="shadow-cross-section.js"></script>
+    <script defer src="spectator-call.js"></script>
+    <script defer src="spectator-display.js"></script>
+    <script defer src="display.js"></script>
+</head>
+<body>
+<header>
+    <div class="brand"><span class="mark">◇</span>
+        <div><strong>Cloudform</strong><small>SHADOW GALLERY</small></div>
+    </div>
+    <div class="display-actions">
+        <button id="toggleViews" hidden>Show shadows</button>
+        <button id="fullscreen">Full screen</button>
+    </div>
+</header>
+<main>
+    <section id="spectatorCall" class="spectator-call" aria-labelledby="spectatorCallTitle" hidden>
+        <span class="eyebrow">AUDIENCE CHALLENGE</span>
+        <h2 id="spectatorCallTitle">Which shadow fits?</h2>
+        <p id="spectatorCallStatus" role="status"></p>
+        <div id="spectatorCallStudy"></div>
+    </section>
+    <section class="live">
+        <div class="intro"><span class="eyebrow"><i></i> BOOTH DISPLAY</span>
+            <h1>The booth gallery.</h1>
+            <p id="liveStatus" role="status">Turn the sculpture at the player station. Pin both shadows to add a piece.</p>
+            <button id="attractToggle" type="button" hidden>Pause preview</button></div>
+        <div class="views">
+            <figure id="view0">
+                <canvas id="cloud" width="320" height="240" role="img" aria-label="Cloud shadow"></canvas>
+                <figcaption>01 / Cloud</figcaption>
+            </figure>
+            <span class="arrow" aria-hidden="true">→</span>
+            <figure id="view1">
+                <canvas id="city" width="320" height="240" role="img" aria-label="Skyline shadow"></canvas>
+                <figcaption>02 / Skyline</figcaption>
+            </figure>
+        </div>
+        <figure id="attractSculpture" hidden>
+            <canvas id="attractCanvas" width="960" height="520" role="img" aria-label="Preview of one sculpture turning between its two shadows"></canvas>
+            <figcaption>Booth preview · one sculpture, two shadows</figcaption>
+        </figure>
+    </section>
+    <section class="audience-pick" id="audiencePick" aria-labelledby="audiencePickTitle" hidden>
+        <div><span class="eyebrow">AUDIENCE PARTICIPATION</span>
+            <h2 id="audiencePickTitle">Design the next sculpture</h2>
+            <p>Choose a cloud and a second shape. Send one design per round for the player to accept.</p></div>
+        <div id="audienceChoices" class="audience-choices"></div>
+        <button id="sendAudienceDesign" type="button">Send design to player</button>
+        <p id="audiencePickStatus" role="status"></p>
+    </section>
+    <section class="standings" id="duelLive" hidden>
+        <div><span class="eyebrow">CLOUD CUP DUEL</span>
+            <h2><span id="duelLiveStatus" role="status"></span></h2></div>
+        <ol id="duelLiveScores"></ol>
+    </section>
+    <p id="installationPending" role="status" hidden>Preparing the 3D installation…</p>
+    <section class="installation" id="installation" hidden>
+        <div class="installation-head">
+            <div><span class="eyebrow">LOCAL COLLECTION</span>
+                <h1>Booth installation</h1></div>
+            <p id="installationStatus" role="status"></p></div>
+        <canvas id="installationArt" width="1440" height="520" role="img"
+                aria-label="Three-dimensional exhibition of recently completed sculptures"></canvas>
+        <p id="installationNote"></p>
+        <p id="installationCast"></p>
+    </section>
+    <section class="standings">
+        <div><span class="eyebrow">TIMED ROUNDS</span>
+            <h2>Booth times</h2>
+            <p id="boardName">Sculpture 01</p></div>
+        <ol id="boardTimes"></ol>
+    </section>
+    <section class="collection">
+        <div class="collection-head">
+            <div><span class="eyebrow">LOCAL COLLECTION</span>
+                <h2>Booth gallery</h2></div>
+            <b id="count">0 pieces</b></div>
+        <div id="pieces" class="pieces"></div>
+        <p id="empty">Completed sculptures will appear here.</p>
+    </section>
+</main>
+<footer>Cloudform · Audience display on this device</footer>
+</body>
+</html>

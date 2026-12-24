@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#192e54">
+  <title>Cloudform — Shadow Gallery</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="geometry.js"></script>
+  <script defer src="surface.js"></script>
+  <script defer src="session.js"></script>
+  <script defer src="records.js"></script>
+  <script defer src="circuit.js"></script>
+  <script defer src="replay.js"></script>
+  <script defer src="kiosk.js"></script>
+  <script defer src="duel.js"></script>
+  <script defer src="counterturn.js"></script>
+  <script defer src="counterturn-ui.js"></script>
+  <script defer src="model-export.js"></script>
+  <script defer src="shadow-stand.js"></script>
+  <script defer src="shadow-carve.js"></script>
+  <script defer src="shadow-workshop.js"></script>
+  <script defer src="shadow-repair.js"></script>
+  <script defer src="welcome-diagram.js"></script>
+  <script defer src="light-card.js"></script>
+  <script defer src="shadow-cross-section.js"></script>
+  <script defer src="spectator-call.js"></script>
+  <script defer src="shadow-repair-ui.js"></script>
+  <script defer src="partner-repair.js"></script>
+  <script defer src="partner-card.js"></script>
+  <script defer src="partner-repair-ui.js"></script>
+  <script defer src="partner-network-ui.js"></script>
+  <script defer src="fold-card.js"></script>
+  <script defer src="booth-client.js"></script>
+  <script defer src="commission.js"></script>
+  <script defer src="audience-pick.js"></script>
+  <script defer src="storage.js"></script>
+  <script defer src="gamepad.js"></script>
+  <script defer src="mesh.js"></script>
+  <script defer src="software.js"></script>
+  <script defer src="postcard.js"></script>
+  <script defer src="share.js"></script>
+  <script defer src="qrcode.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to game</a>
+  <a class="skip-link" href="#action">Go to round controls</a>
+  <header class="top">
+    <div class="identity">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 29 17 12 36 12 43 25 32 39 14 39Z" fill="#65ddf0" opacity=".25"/><path d="M7 29 17 12 36 12 43 25 32 39 14 39Z M7 29 25 29 36 12 M25 29 32 39 M17 12 25 29 43 25" fill="none" stroke="#86e8f6" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div><strong>Cloudform</strong><span>SHADOW GALLERY</span></div>
+    </div>
+    <div class="header-actions"><button class="studio-button" id="studioOpen"><span aria-hidden="true">✦</span> Create a pair</button>
+    <button class="gallery-button" id="galleryOpen"><span aria-hidden="true">▦</span> Booth gallery <b id="galleryCount">0 pieces</b></button>
+    <button class="studio-button" id="challengeOpen">Enter code</button></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="boothWelcome" class="booth-welcome" aria-labelledby="boothWelcomeTitle" hidden>
+      <div class="booth-welcome-copy">
+        <div class="kicker"><i></i> Cloudform / Cloud9 booth</div>
+        <h1 id="boothWelcomeTitle" tabindex="-1">Two shadows. One repair.</h1>
+        <p>Each player sees two gaps. Say the row numbers. Keep the shared gap empty and fill your other gap with one square.</p>
+        <div class="booth-welcome-actions">
+          <button id="boothWelcomeStart" type="button">Repair together <small>Pass one device</small></button>
+        <button id="boothWelcomeSolo" type="button">Repair solo <small>Both views</small></button>
+        <button id="boothWelcomeNetwork" type="button" hidden>Connect two screens</button>
+          <button id="boothWelcomeCard" type="button" hidden>Download last team card</button>
+          <button id="boothWelcomeMore" type="button">Other activities</button>
+        </div>
+        <small>Two players · Three pairs · Aim for 3 first tries</small>
+      </div>
+      <figure class="booth-welcome-art" id="welcomeDiagram">
+        <img src="welcome-study.svg" alt="A sample Cloudform volume between its front and side projections">
+        <div class="welcome-diagram-graphic" hidden></div>
+        <figcaption>Sample reconstruction · Pair 1</figcaption>
+        <button type="button" aria-pressed="false" hidden>Show the repair</button>
+      </figure>
+    </section>
+    <div id="boothActivities">
+    <section class="heading">
+      <button id="boothWelcomeBack" type="button" hidden>← Back to booth welcome</button>
+      <div class="kicker"><i></i> MATCHDAY BOOTH EXPERIENCE</div>
+      <h1>One sculpture. Two shadows.</h1>
+      <p>Rotate a sculpture to pin two shadows, or repair a pair that cannot come from one object.</p>
+      <div class="booth-entry" role="group" aria-label="Booth activities">
+        <a id="heroSolo" href="#action"><b id="heroSoloLabel">Play solo</b> <span id="heroSoloHint">45 seconds</span></a>
+        <button id="heroNetworkRepair" type="button" hidden><b>Repair together</b> <span>Two screens · voids active score</span></button>
+        <a id="heroTogether" href="shadow-score.html#duet">Play together <span>Live duet</span></a>
+        <button id="heroChallenge" type="button">Make a challenge <span>Share a shadow</span></button>
+        <button id="repairOpen" type="button"><b>Repair shadows</b> <span>Impossible pairs</span></button>
+      </div>
+    </section>
+    <p id="updateNotice" class="update-notice" role="status" hidden>Some original designs changed. Earlier pieces and times remain in this browser’s previous version. <button id="dismissUpdate">Dismiss</button></p>
+    <section class="experience" aria-label="Shadow puzzle">
+      <div class="stage-panel">
+        <div class="stage-top"><span><i></i> SOLO PROJECTION STAGE</span><a class="stage-display" href="display.html" target="_blank" rel="noopener" aria-label="Audience display · move tab to second screen (opens in a new tab)" aria-describedby="audienceSetup">Audience display ↗ <small>· move tab to second screen</small></a><div class="stage-readout"><span id="stageClock">Drag to start · 45s</span><span id="angle">00°</span></div></div>
+        <span id="clockAnnounce" class="sr-only" role="status" aria-atomic="true"></span>
+        <div class="stage" id="stage">
+          <canvas id="scene" aria-label="Rotating sculpture. Use left and right arrow keys to rotate." tabindex="0"></canvas>
+          <div class="pair-guide" aria-hidden="true">
+            <span>THE TWO VIEWS</span>
+            <div><canvas id="guideCloud" width="78" height="62"></canvas><b>→</b><canvas id="guideCity" width="78" height="62"></canvas></div>
+          </div>
+          <div class="reveal-badge" aria-hidden="true">
+            <div class="print-title"><b>✦</b><span>Pair complete<small id="printName">Cloud + Skyline</small></span></div>
+            <div class="print-shadows"><canvas id="printCloud" width="90" height="70"></canvas><canvas id="printCity" width="90" height="70"></canvas></div>
+          </div>
+          <div class="demo-badge" id="demoLabel" aria-hidden="true"></div>
+          <div class="stage-caption"><span id="stageLabel">SCULPTURE 01</span><span id="stageInstruction">DRAG TO START</span></div>
+        </div>
+        <div class="controls">
+          <button id="rotateLeft" aria-label="Rotate left five degrees"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button>
+          <input id="rotation" type="range" min="0" max="359" step="1" value="35" aria-label="Sculpture rotation">
+          <button id="rotateRight" aria-label="Rotate right five degrees"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></button>
+        </div>
+        <div class="stage-tools"><span>Rotate with drag, arrows or the slider</span><button id="soundToggle" aria-pressed="false">Sound off</button></div>
+        <p class="audience-setup" id="audienceSetup"><span>For a booth screen, open Audience display and move the tab to your second screen on this device.</span><span>For a booth screen, open Audience display from Booth gallery and move the tab to a second screen on this device.</span></p>
+        <p id="padStatus" class="pad-status" role="status" hidden></p>
+      </div>
+      <aside class="targets">
+        <section class="circuit-panel" id="circuitPanel" aria-label="Matchday circuit" hidden>
+          <div class="circuit-head"><strong>Matchday circuit</strong><button id="circuitExit">Exit</button></div>
+          <p id="circuitCourse"></p>
+          <ol id="circuitLegs"></ol><p id="circuitTotal"></p><p id="circuitTarget" hidden></p>
+          <details id="circuitProof" class="circuit-proof" hidden>
+            <summary>Inspect shared pinned shadows</summary>
+            <p>These poses meet the game’s pin rules. The sender’s times and actual play remain unverified.</p>
+            <div id="circuitProofGrid"></div>
+          </details>
+          <button id="circuitCard" hidden>Save circuit card · PNG</button>
+          <button id="circuitShare" hidden>Challenge a friend</button>
+        </section>
+        <div class="section-label">TARGET SHADOWS</div>
+        <div class="target active" id="target0">
+          <canvas id="frontPreview" width="196" height="196" aria-label="Cloud target silhouette"></canvas>
+          <div><small>01 / FIRST VIEW</small><strong>Cloud</strong><span id="state0">Find this view</span></div>
+        </div>
+        <div class="target" id="target1">
+          <canvas id="sidePreview" width="196" height="196" aria-label="Skyline target silhouette"></canvas>
+          <div><small>02 / SECOND VIEW</small><strong>Skyline</strong><span id="state1">Waiting</span></div>
+        </div>
+        <button class="preview-button" id="audienceNext" hidden></button>
+        <div class="play-controls">
+          <div class="dock-target" aria-hidden="true"><canvas id="dockPreview" width="80" height="80"></canvas><b id="dockName">Cloud</b></div>
+          <div class="match"><div><span class="match-full">SHADOW MATCH</span><span class="match-short" aria-hidden="true">MATCH</span><b id="percent">—</b></div><div class="track" id="matchProgress" role="progressbar" aria-label="Shadow match" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="matchBar"></i></div><span class="dock-clock" id="dockClock" aria-hidden="true">45s · drag starts</span></div>
+          <button class="primary" id="action">Start round <span>→</span></button>
+          <button class="guide-entry" id="guidedPractice" aria-describedby="guideHelp">Start text-guided practice · untimed</button>
+        </div>
+        <p id="message" role="status" aria-live="polite">Start to play. Drag the sculpture, move the slider or use arrow keys. Pin each shadow at 90%.</p>
+        <button class="preview-button carve-after" id="carveAfter" hidden>Continue to third-shadow carving →</button>
+        <button class="pause-button" id="pauseRound" hidden>Pause round</button>
+        <button class="preview-button" id="preview" aria-describedby="previewNote">▷ Watch the reveal · 5 sec</button>
+        <small id="previewNote">Shows this pair’s solution. Previewed rounds do not set booth records.</small>
+        <section class="duel-panel" id="duelPanel" aria-label="Two-player duel" hidden>
+          <div class="circuit-head"><strong>Cloud Cup duel</strong><button id="duelExit">Exit duel</button></div>
+          <p id="duelStatus" role="status"></p><ol id="duelScores"></ol>
+          <small>Same sculpture and starting angle. Each player gets 45 seconds. Player 2 may have watched player 1. Help or pauses mark the duel assisted.</small>
+        </section>
+        <section class="collection-result" id="collectionResult" aria-labelledby="collectionResultTitle" hidden>
+          <div class="collection-result-head"><strong id="collectionResultTitle">Matchday poster</strong><span id="collectionResultCount"></span></div>
+          <ol id="collectionResultPieces"></ol>
+          <button id="collectionSave" class="preview-button" hidden>Save Matchday poster · PNG</button>
+        </section>
+        <button class="preview-button circuit-prompt" id="circuitPrompt" hidden>Run matchday circuit · 3 rounds</button>
+        <button class="preview-button circuit-prompt" id="duelPrompt" hidden>Play the Cloud Cup duel</button>
+        <div class="extras" id="playExtras" hidden><button id="assist" hidden>Get hint</button><button id="outline" aria-pressed="false" title="Show the target outline. Guided rounds do not enter standings." hidden>Outline guide</button><button id="textGuide" aria-pressed="false" aria-describedby="guideHelp" title="Announce match and turn direction after rotation. Guided rounds do not enter standings." hidden>Text guide</button></div>
+        <p id="guideHelp" hidden>Arrow keys turn 2 degrees. Shift plus arrow turns 10 degrees. Text guide announces the match and direction.</p>
+        <div class="mode-picker" id="modePicker" role="group" aria-label="Play mode" aria-describedby="modeHelp">
+          <span>PLAY MODE</span>
+          <div><button id="solo" aria-pressed="true">Solo</button><button id="relay" aria-pressed="false" title="Two players take turns. The clock pauses for the handoff.">Team relay</button><button id="practice" aria-pressed="false" title="Play without a timer or a leaderboard record.">Practice</button><button id="spotter" aria-pressed="false" title="A partner watches a second screen and calls the pin.">Spotter</button></div>
+          <p id="modeHelp" aria-live="polite">45 seconds · saves local bests</p>
+          <button class="together-entry" id="together" aria-pressed="false" title="One player rotates while a partner calls Pin on this screen.">Together on one screen</button>
+          <button class="duel-entry" id="counterOpen">Counterturn · 2 players</button>
+          <button class="duel-entry" id="duelStart">Start Cloud Cup duel · 2 players</button>
+          <a id="spotterLink" href="spotter.html" target="_blank" rel="noopener" hidden>Open spotter screen ↗</a>
+          <section id="sharedBooth" class="shared-booth" hidden aria-label="Shared booth">
+            <strong>Shared booth</strong>
+            <p>Race the same sculpture with visitors on this local network. Spectators can design the next piece.</p>
+            <button id="boothStart" type="button">Start shared sprint</button>
+            <a href="booth.html" target="_blank" rel="noopener">Open live booth board ↗</a>
+            <details id="boothInvite"><summary>Invite spectators</summary>
+              <p>Open before starting, or scan the current run. Use the same trusted network.</p>
+              <label for="boothInviteHost">Network address</label><select id="boothInviteHost"></select>
+              <p id="boothInviteHint"></p>
+              <canvas id="boothInviteQr" role="img" aria-label="QR code for the spectator board"></canvas>
+              <label for="boothInviteUrl">Spectator link</label><input id="boothInviteUrl" readonly>
+              <a id="boothInviteLink" target="_blank" rel="noopener">Open invitation ↗</a>
+            </details>
+            <p id="boothTarget" role="status" hidden></p>
+            <p id="boothStatus" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+        <details class="explore-options" id="exploreOptions">
+          <summary>Shadow games &amp; collections</summary>
+          <div>
+            <button class="preview-button" id="carveOpen">Shadow workshop · carve a third view</button>
+            <p>Shape a sculpture while keeping its first two shadows intact.</p>
+            <button class="preview-button matchday-button" id="matchday"><span aria-hidden="true">✦</span> Matchday collection · 3 pairs</button>
+            <button class="preview-button" id="circuitStart">Run matchday circuit · 3 rounds</button>
+            <p>Three timed pairs. Hints, outlines and pauses mark the run assisted.</p>
+              <a class="preview-button" id="heroMotion" href="shadow-score.html">Shadow choreography · moving shadows</a>
+              <p>Follow an eight-second shadow or record a movement for someone else.</p>
+          </div>
+        </details>
+        <section class="feedback" id="feedback" aria-label="Optional round feedback" hidden>
+          <strong>Would you play again?</strong>
+          <div><button data-vote="yes">Yes</button><button data-vote="maybe">Maybe</button><button data-vote="no">No</button></div>
+          <p id="feedbackStatus" role="status">Optional · anonymous on this device</p>
+        </section>
+        <div class="pace-card" id="paceCard"><div><span>BOOTH BEST</span><b id="bestTime">—</b></div><p id="paceStatus">Complete a timed round to set the first record.</p></div>
+        <button id="raceAgain" class="preview-button" hidden>Race this sculpture again</button>
+        <button id="replayOpen" class="preview-button" hidden>Replay your turn</button>
+        <button id="savePrint" class="preview-button" hidden>Save this print · PNG</button>
+        <p id="printNote" class="print-note" hidden>The print includes a QR link with this piece’s name and drawing.</p>
+        <button id="shareOpen" class="preview-button" hidden>Share this challenge</button>
+        <details id="modelTools" class="model-tools" hidden>
+          <summary>Make a physical keepsake</summary>
+          <div class="model-preview">
+            <canvas id="modelPreview" width="300" height="180" role="img" aria-label="3D sculpture preview"></canvas>
+            <figure><canvas id="modelShadow" width="110" height="110" role="img" aria-label="Projected shadow"></canvas><figcaption>SHADOW</figcaption></figure>
+          </div>
+          <div class="model-views"><button id="modelCloudView">Cloud angle</button><button id="modelSecondView">Second angle</button></div>
+          <label for="modelAngle">Preview rotation</label><input id="modelAngle" type="range" min="0" max="359" value="0">
+          <p>Export this surface as an 80 mm STL. Check orientation and supports in your slicer before printing.</p>
+          <button id="exportModel">Export 3D model · STL</button>
+          <details class="stand-guide">
+            <summary>Build a two-screen shadow stand</summary>
+            <p>Print the 160 mm base and posts on a flat bed. Tape a 130 × 92 mm sheet of thin translucent paper across the outside of each pair of posts. Center the sculpture on the base between the corner marks.</p>
+            <svg viewBox="-105 -105 210 210" role="img" aria-label="Top view of stand. Screen A is on the right, screen B at the top. Light A shines from the left and light B from below.">
+              <rect x="-80" y="-80" width="160" height="160" rx="2" fill="#243a60" stroke="#9ab6df"/>
+              <rect x="-40" y="-40" width="80" height="80" fill="none" stroke="#e9c995" stroke-dasharray="3 3"/>
+              <path d="M-36 -42H-42V-36M36 -42H42V-36M-36 42H-42V36M36 42H42V36" fill="none" stroke="#e9c995" stroke-width="2"/>
+              <g fill="#82d9e8"><rect x="57" y="57" width="8" height="8"/><rect x="57" y="-65" width="8" height="8"/>
+                <rect x="-65" y="-65" width="8" height="8"/></g>
+              <path d="M65 -65V65M-65 -65H65" stroke="#82d9e8" stroke-width="2"/>
+              <g stroke="#ffce85" stroke-width="3" fill="none"><path d="M-97 0H-46m-7-5 7 5-7 5M0 97V46m-5 7 5-7 5 7"/></g>
+              <g fill="#fff1d6" text-anchor="middle" font-size="8" font-family="system-ui"><text x="72" y="3">A</text><text x="0" y="-70">B</text><text x="0" y="3">Sculpture</text></g>
+            </svg>
+            <p>Shine a small LED from the left toward screen A, then from below toward screen B. Start about a metre away, with the light about 8 mm above the table. Adjust the sculpture and light until the shadows align. The diagram is a top view.</p>
+            <p>The stand has a 160 × 160 mm base and 96 mm total height. Check your slicer and printer bed. Physical performance remains untested.</p>
+            <button id="exportStand" type="button">Export shadow stand · STL</button>
+          </details>
+          <p>Print a two-panel display on paper at 100% scale. Cut the outline and fold the center to stand it on a desk.</p>
+          <button id="exportFold">Download foldable display · SVG</button>
+          <p id="modelStatus" role="status"></p>
+        </details>
+        <div class="timer"><span>ROUND TIME</span><b id="time">45s</b></div>
+      </aside>
+    </section>
+    <section class="note"><b>How to play</b><span>Rotate toward the highlighted shadow. At 90% match, pin the view. Find the second view to complete the sculpture. Text guide gives turn directions during play. Practice removes the timer. Team relay lets two players take one view each, with the clock paused for the handoff.</span>
+      <p>Timed rounds save results, elapsed and first-pin times, help use and pauses on this device. You can optionally answer the replay question after finishing. The booth report can export these details as CSV.</p></section>
+    </div>
+  </main>
+  <dialog id="challenge" aria-labelledby="challengeTitle">
+    <div class="dialog-head"><div><div class="kicker">CLOUDFORM / CHALLENGES</div><h2 id="challengeTitle">Pass a challenge</h2></div><button id="challengeClose" aria-label="Close challenge dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <section id="sharePanel" hidden>
+      <p id="shareDescription">Share this sculpture’s code or hosted link. Custom codes include the piece name and drawing.</p>
+      <label for="shareValue">Challenge code or link</label><textarea id="shareValue" name="shareValue" readonly spellcheck="false" rows="3"></textarea>
+      <button id="copyShare">Copy</button>
+      <div id="qrPanel" hidden><canvas id="shareQr" aria-label="Scan to open this challenge"></canvas><p>Scan to open this challenge on the hosted site.</p></div>
+      <p id="shareNote"></p>
+    </section>
+    <section class="challenge-entry" id="challengeEntry"><label for="challengeCode">Enter a Cloudform code</label><textarea id="challengeCode" name="challengeCode" autocomplete="off" spellcheck="false" rows="3" maxlength="10000" placeholder="Paste a challenge code or link"></textarea>
+      <button id="loadChallenge">Load challenge</button><p>Loading a challenge replaces the current round.</p></section>
+    <p id="challengeStatus" role="status"></p>
+  </dialog>
+  <dialog id="gallery" aria-labelledby="galleryTitle">
+    <div class="dialog-head"><div><div class="kicker">LOCAL INSTALLATION</div><h2 id="galleryTitle">Booth gallery</h2></div><button id="galleryClose" aria-label="Close gallery"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <p>Completed sculptures fill this device’s display. Select any piece to play it again.</p>
+    <p class="display-link"><a href="display.html" target="_blank" rel="noopener">Open audience display ↗</a> <small>Move the tab to a second screen on this device.</small></p>
+    <details class="booth-settings">
+      <summary>Booth settings</summary>
+      <label><input id="kioskEnabled" type="checkbox"> Reset after inactivity</label>
+      <p>When enabled, an idle station warns after 90 seconds and returns to the first pair after 25 more seconds. Saved pieces and scores stay on this device.</p>
+      <p id="kioskSettingStatus" role="status"></p>
+    </details>
+    <details class="commission-panel" id="commissionPanel">
+      <summary>Matchday poster · <span id="commissionCount">0 / 3</span></summary>
+      <p id="commissionHelp">Collect the Cup, Controller and Medal pairs on this device to save the complete poster.</p>
+      <canvas id="commissionArt" width="1440" height="800" role="img" aria-label="Matchday collection poster" aria-describedby="commissionHelp"></canvas>
+      <button id="commissionSave" disabled>Save Matchday poster · PNG</button>
+    </details>
+    <div class="gallery-empty" id="galleryEmpty" hidden>
+      <svg viewBox="0 0 140 90" aria-hidden="true"><path d="M12 63c-7-12 2-23 16-24 1-17 17-27 32-22 12 4 18 14 18 23 16-4 31 6 30 19 0 10-8 15-20 15H29c-8 0-14-4-17-11Z"/><path d="M91 14h31v7h10v11c0 10-7 16-17 18l-7 8v10h11v6H94v-6h10V58l-7-8c-10-2-17-8-17-18V21h11Zm-2 13v5c0 6 3 10 9 12l-5-17Zm34 0-4 17c6-2 9-6 9-12v-5Z" fill-rule="evenodd"/></svg>
+      <div><strong>Your gallery starts here</strong><p>Solve a sculpture or create a pair of your own.</p><button id="galleryCreate">Create a pair</button></div>
+    </div>
+    <div id="galleryGrid" class="gallery-grid"></div>
+    <details class="session-report">
+      <summary>Booth session report</summary>
+      <p>Timed round outcomes stay on this device. Practice rounds are excluded. No names are collected.</p>
+      <div class="session-stats"><span>Ended rounds <b id="sessionRounds">0</b></span><span>Completed <b id="sessionComplete">0</b></span><span>Median time <b id="sessionMedian">—</b></span></div>
+      <p>Recent rounds with detailed tracking show the median time to first pin, help use and pauses.</p>
+      <div class="session-stats"><span>First pin median <b id="sessionPin">—</b></span><span>Used help <b id="sessionHelp">—</b></span><span>Paused <b id="sessionPaused">—</b></span></div>
+      <p>Reveal previews used <b id="sessionPreview">—</b></p>
+      <p id="sessionFeedback"></p>
+      <h3>Team relay</h3>
+      <p>Relay outcomes are counted separately. Handoffs record the wait between pinning the cloud and selecting Player 2 ready. Waits over five minutes are excluded from the median.</p>
+      <div class="session-stats"><span>Completed / ended <b id="relayRounds">0 / 0</b></span><span>Handoffs resumed <b id="relayResumed">0 / 0</b></span><span>Median wait <b id="relayWait">—</b></span></div>
+      <div class="dialog-actions"><button id="relayExport">Save relay CSV</button></div>
+      <div class="dialog-actions"><button id="sessionExport">Save CSV</button><button id="sessionClear">Clear report</button></div>
+      <p id="sessionStatus" role="status"></p>
+    </details>
+    <div class="dialog-actions"><button id="clearBoard">Clear booth times</button></div>
+    <p id="boardStatus" role="status"></p>
+    <p id="galleryStatus" role="status"></p>
+    <div class="dialog-actions"><button id="clearGallery">Clear gallery</button><button id="export">Save image</button><button id="galleryBack">Back to game</button></div>
+  </dialog>
+  <dialog id="studio" aria-labelledby="studioTitle">
+    <div class="dialog-head"><div><div class="kicker">CLOUDFORM STUDIO</div><h2 id="studioTitle">Create a pair</h2></div><button id="studioClose" aria-label="Close studio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <p>Shape your own cloud and skyline, then solve the pair to add it to the gallery.</p>
+    <div class="studio-previews">
+        <figure><canvas id="studioCloud" width="240" height="180" tabindex="0" aria-label="Cloud brush canvas" aria-describedby="brushStatus"></canvas><figcaption>01 / Cloud <span class="paint-hint">Drag to paint</span></figcaption></figure>
+        <figure><canvas id="studioSkyline" width="240" height="180" tabindex="0" aria-label="Second shadow brush canvas" aria-describedby="brushStatus"></canvas><figcaption><span id="studioSecondCaption">02 / Skyline</span> <span class="paint-hint">Drag to paint</span></figcaption></figure>
+    </div>
+    <div class="brush-tools" role="group" aria-label="Silhouette brush">
+      <button id="brushAdd" aria-pressed="false">＋ Add clay</button>
+      <button id="brushCut" aria-pressed="false">− Cut clay</button>
+      <button id="brushUndo">Undo</button>
+      <button id="brushReset">Reset brush</button>
+    </div>
+    <p class="brush-help" id="brushStatus" role="status">Choose a brush and drag on either shadow. Keyboard users can move with arrows and paint with Space.</p>
+    <label class="studio-field">Piece name <input id="pieceName" name="pieceName" autocomplete="off" maxlength="30" value="My Cloudform"></label>
+    <label class="studio-field">Cloud form <select id="cloudStyle"><option value="0">Cumulus</option><option value="1">Drift</option><option value="2">Billow</option></select></label>
+    <div class="studio-field"><label for="cloudShift">Cloud crest <span class="range-value" id="cloudShiftValue" aria-hidden="true">0</span></label><input id="cloudShift" type="range" min="-5" max="5" value="0"></div>
+    <label class="studio-field">Second form <select id="cityStyle"><option value="0">Harbor</option><option value="1">Terraces</option><option value="2">Twin towers</option><option value="3">Trophy</option><option value="4">Controller</option><option value="5">Medal</option></select></label>
+    <div class="studio-field"><label for="spireShift">Shape shift <span class="range-value" id="spireShiftValue" aria-hidden="true">0</span></label><input id="spireShift" type="range" min="-5" max="5" value="0"></div>
+    <label class="studio-field">Glaze <select id="glaze"><option value="0">Sunset</option><option value="1">Iris</option><option value="2">Lagoon</option><option value="3">Rose</option><option value="5">Jade</option></select></label>
+    <div class="dialog-actions"><button id="studioPlay" class="primary">Play my pair <span>→</span></button></div>
+  </dialog>
+  <dialog id="counterDialog" class="counter-dialog" aria-labelledby="counterTitle" aria-describedby="counterHelp">
+    <div class="dialog-head"><div><div class="kicker">CLOUDFORM / SHARED CONTROL</div><h2 id="counterTitle">Counterturn</h2></div>
+      <button id="counterClose" aria-label="Close Counterturn">✕</button></div>
+    <p id="counterHelp">Two players share one sculpture. Amber turns left, cyan turns right. Both agree within three seconds to pin a matching shadow. Pin both views of three sculptures in 60 seconds.</p>
+    <p class="counter-alternate"><a href="shadow-score.html#duet">Try live shadow choreography</a> · One player leads and the other follows.</p>
+    <div class="counter-content"><div class="counter-visual">
+    <div class="counter-meta"><strong id="counterRound">Sculpture 1 of 3</strong><span id="counterAngle">52°</span><span id="counterClock" aria-label="Time remaining">60s</span></div>
+    <canvas id="counterScene" width="600" height="310" role="img" aria-label="Shared rotating sculpture"></canvas>
+    <div class="counter-shadows"><figure><canvas id="counterTarget" width="170" height="140" role="img" aria-label="Target shadow"></canvas><figcaption>Target · <span id="counterView">Cloud shadow</span></figcaption></figure>
+      <figure><canvas id="counterLive" width="170" height="140" role="img" aria-label="Live shadow"></canvas><figcaption>Live · <span id="counterMatch">0% match</span></figcaption></figure></div></div>
+    <div class="counter-seats">
+      <section class="counter-seat amber" aria-label="Amber player controls"><strong>Amber · Player 1</strong><button id="counterTurn0" type="button">← Hold to turn · A</button><button id="counterPin0" type="button">Agree to pin · S</button><span id="counterSeat0">Ready</span></section>
+      <section class="counter-seat cyan" aria-label="Cyan player controls"><strong>Cyan · Player 2</strong><button id="counterTurn1" type="button">Hold to turn → · L</button><button id="counterPin1" type="button">Agree to pin · K</button><span id="counterSeat1">Ready</span></section>
+    </div></div>
+    <p class="counter-note">Tap or hold the turn buttons or A and L. Press the two agreement buttons or S and K. When both turn, the sculpture stays still. This local course has no leaderboard entry.</p>
+    <div class="counter-footer"><p id="counterStatus" role="status" aria-live="polite"></p><label id="counterRelaxedLabel" class="counter-relaxed"><input id="counterRelaxed" type="checkbox"> Untimed practice · no agreement limit</label><button id="counterStart" class="primary">Start together</button></div>
+  </dialog>
+  <dialog id="repairDialog" class="repair-dialog" aria-labelledby="repairTitle">
+    <div class="dialog-head"><div><div class="kicker">CLOUDFORM / SHADOW REPAIR</div>
+      <h2 id="repairTitle" tabindex="-1">Can one object cast both?</h2></div>
+      <button id="repairClose" aria-label="Close shadow repair">✕</button></div>
+    <p id="repairIntro">These two views share the same height. Move ink within either view to fix rows where only one shadow exists.</p>
+    <div id="repairStudyInvite" class="repair-study-invite">
+      <button id="repairStudyStart">Try an optional before-and-after check</button>
+      <span>Two quick visual questions. Answers stay in this tab.</span>
+      <button id="partnerOpen">Repair with a partner</button>
+      <span>Pass one device between two private views.</span>
+      <button id="partnerSavedCard" type="button" hidden>Download last team card</button>
+      <button id="partnerNetworkOpen" hidden>Connect two screens</button>
+      <span id="partnerNetworkHint" hidden>Private booth network.</span>
+    </div>
+    <div id="repairPlay">
+    <div class="repair-meta"><strong id="repairCase"></strong><span id="repairMoves"></span><span id="repairPar"></span></div>
+    <div class="repair-layout">
+      <section class="repair-views" aria-label="Shadow editors">
+        <p id="repairHelp">Select a row with ink, then a different row in the same view. One square moves. Use Up and Down, then Enter or Space.</p>
+        <div class="repair-grids">
+          <section><h3 id="repairNameA">Front</h3><div id="repairGridA" class="repair-grid" role="group" aria-labelledby="repairNameA" aria-describedby="repairHelp"></div></section>
+          <section><h3 id="repairNameB">Side</h3><div id="repairGridB" class="repair-grid" role="group" aria-labelledby="repairNameB" aria-describedby="repairHelp"></div></section>
+        </div>
+        <p class="repair-legend"><i></i> Amber rows have ink in only one view.</p>
+      </section>
+      <section class="repair-proof" aria-label="Sculpture proof">
+        <canvas id="repairHull" width="520" height="320" role="img" aria-label="Reconstructed sculpture"></canvas>
+        <p id="repairProofText">A sculpture appears when both views occupy the same rows.</p>
+      </section>
+    </div>
+    <p id="repairStatus" role="status" aria-live="polite"></p>
+    <div class="repair-actions">
+      <button id="repairHint">Show a move</button><button id="repairUndo" disabled>Undo</button>
+      <button id="repairReset">Reset</button><button id="repairNext" class="primary" hidden>Next pair →</button>
+    </div>
+    </div>
+    <section id="repairReflection" class="repair-reflection" hidden aria-labelledby="repairQuestion">
+      <h3 id="repairQuestion">Which new pair is impossible?</h3>
+      <p id="repairQuestionHelp">Compare the front and side of each pair. Optional answers and skips are counted in this tab until you export or clear them.</p>
+      <div id="repairAnswers" class="repair-answers">
+        <div id="repairChoices" class="repair-choices"></div>
+        <button id="repairSkip" data-answer="skip">Skip question</button>
+      </div>
+      <p id="repairAnswerFeedback" role="status" aria-live="polite"></p>
+      <div id="repairSessionActions" class="repair-actions" hidden>
+        <button id="repairAgain" class="primary">Play again →</button>
+      </div>
+    </section>
+    <section id="repairWalkupResult" class="repair-reflection" hidden aria-labelledby="repairWalkupTitle">
+      <h3 id="repairWalkupTitle" tabindex="-1">Three pairs repaired</h3>
+      <p>Each front and side view can now come from the same object.</p>
+      <div class="repair-actions"><button id="repairWalkupAgain" class="primary" type="button">Replay pairs →</button>
+        <button id="repairWalkupDone" type="button">Back to booth</button></div>
+    </section>
+    <section id="repairLedger" class="repair-ledger" hidden aria-label="Anonymous repair session">
+      <span id="repairLedgerCount"></span>
+      <div class="repair-actions"><button id="repairExport">Save session CSV</button><button id="repairClear">Clear session</button></div>
+    </section>
+    <p class="repair-note">The proof uses an orthographic visual hull. It verifies the projections. Physical stability and connectedness are separate questions.</p>
+  </dialog>
+  <dialog id="partnerNetworkDialog" class="repair-dialog partner-dialog" aria-labelledby="partnerNetworkTitle">
+    <div class="dialog-head"><div><div class="kicker">CLOUDFORM / TWO SCREENS</div>
+      <h2 id="partnerNetworkTitle">Partner repair</h2></div>
+      <button id="partnerNetworkClose" aria-label="Close two-screen repair">✕</button></div>
+    <section id="partnerNetworkSetup">
+      <p id="partnerNetworkPauseNotice" role="status" hidden>Your active round is paused. It will resume when you close this window and will not count as a record.</p>
+      <p>Host a room to show a code, or enter your partner’s code to join. Both screens must use the same trusted booth network.</p>
+      <button id="partnerNetworkHost" class="primary">Host a room</button>
+      <form id="partnerNetworkJoinForm">
+        <label for="partnerNetworkCode">Room code</label>
+        <input id="partnerNetworkCode" maxlength="8" minlength="8" pattern="[A-Fa-f0-9]{8}" placeholder="A1B2C3D4" aria-describedby="partnerCodeHint" required autocomplete="off" spellcheck="false">
+        <button type="submit">Join room</button>
+      </form>
+      <p id="partnerCodeHint">Enter the eight-character code shown on the host’s screen.</p>
+    </section>
+    <section id="partnerNetworkPlay" hidden>
+      <div class="repair-meta"><strong id="partnerNetworkProgress"></strong><span id="partnerNetworkGoal">First try · 2 moves</span></div>
+      <p id="partnerNetworkRoom"></p>
+      <p id="partnerNetworkAddress"></p>
+      <h3 id="partnerNetworkRole" tabindex="-1"></h3>
+        <p id="partnerNetworkTeam" class="partner-run-summary" hidden></p>
+      <div id="partnerNetworkFinale" hidden></div>
+        <button id="partnerNetworkNext" class="primary partner-next" hidden>Next pair →</button>
+      <button id="partnerNetworkCard" type="button" hidden>Download team card</button>
+      <div id="partnerNetworkContent"></div>
+      <div class="repair-actions">
+        <button id="partnerNetworkCheck" class="primary">Check together</button>
+        <button id="partnerNetworkUndo">Undo</button><button id="partnerNetworkReset">Reset pair</button>
+        <button id="partnerNetworkLeave">Leave room</button>
+      </div>
+      <div id="partnerNetworkLastStudy" hidden></div>
+      <button id="partnerNetworkRetry" hidden>Retry connection</button>
+    </section>
+    <p id="partnerNetworkStatus" role="status" aria-live="polite"></p>
+    <p class="repair-note">Rooms are temporary and intended for a trusted private network.</p>
+  </dialog>
+  <dialog id="partnerDialog" class="repair-dialog partner-dialog" aria-labelledby="partnerTitle">
+    <div class="dialog-head"><div><div class="kicker">Cloudform / Partner repair</div>
+      <h2 id="partnerTitle">Two views, one object</h2></div>
+      <button id="partnerClose" aria-label="Close partner repair">✕</button></div>
+    <p id="partnerInstructions">Compare gaps. Choose an ink row, then the gap only you have.</p>
+    <div class="repair-meta"><strong id="partnerProgress"></strong><span id="partnerGoal">First try · 2 moves</span></div>
+    <h3 id="partnerRole" tabindex="-1"></h3>
+    <button id="partnerNext" class="primary partner-next" hidden>Next pair →</button>
+    <div id="partnerContent"></div>
+    <div class="repair-actions">
+      <button id="partnerPass">Pass to partner</button><button id="partnerCheck" class="primary">Check together</button>
+      <button id="partnerUndo">Undo</button><button id="partnerReset">Reset pair</button>
+      <button id="partnerLargeRows" type="button" aria-pressed="false" aria-describedby="partnerRowSizeHint">Larger rows</button>
+    </div>
+    <p id="partnerRowSizeHint" hidden>Larger rows may require scrolling to see the full grid.</p>
+    <p id="partnerStatus" role="status" aria-live="polite"></p>
+    <p class="repair-note">First try: two moves, no reset, undo or failed check. Look away during handoff.</p>
+  </dialog>
+  <dialog id="carveDialog" class="carve-dialog" aria-labelledby="carveTitle">
+    <div class="dialog-head"><div><div class="kicker">CLOUDFORM / WORKSHOP</div><h2 id="carveTitle">Carve a third shadow</h2></div><button id="carveClose" aria-label="Close shadow workshop">✕</button></div>
+    <p>Match the third shadow by carving away surplus rays. Keep both original views intact. Restore or undo a cut if a shadow disappears.</p>
+    <div class="carve-layout">
+      <section class="carve-object" aria-label="Sculpture and original shadows">
+        <canvas id="carveModel" width="520" height="310" role="img" aria-label="Isometric view of the carved sculpture"></canvas>
+        <div class="carve-originals"><figure><canvas id="carveFront" width="90" height="90" role="img" aria-label="Current front shadow"></canvas><figcaption>Front</figcaption></figure>
+          <figure><canvas id="carveSide" width="90" height="90" role="img" aria-label="Current side shadow"></canvas><figcaption>Side</figcaption></figure></div>
+        <p>Blue shows preserved cells. Red shows a lost cell.</p>
+      </section>
+      <section class="carve-editor" aria-label="Third shadow editor">
+        <h3 id="carveHeading">Third shadow · 45°</h3><p id="carveHelp">Compare the views, then drag across surplus rays. Use arrow keys and Space for keyboard editing.</p>
+        <div class="carve-compare"><figure><canvas id="carveTarget" width="340" height="180" role="img" aria-label="Target third shadow"></canvas><figcaption id="carveTargetLabel">Target</figcaption></figure>
+          <figure><canvas id="carveCurrent" width="340" height="180" role="img" aria-label="Current third shadow"></canvas><figcaption>Current</figcaption></figure></div>
+        <button id="carveDesign" class="preview-button">Design a challenge</button>
+        <button id="carveFineToggle" class="preview-button" aria-expanded="false" disabled>Sculpt in 3D</button>
+        <section id="carveSharePanel" class="carve-share-panel" hidden aria-label="Share designed shadow challenge">
+          <p>Carve at least three rays while preserving the first two shadows. Your code lets another visitor solve your design.</p>
+          <label for="carveCode">Challenge code</label><textarea id="carveCode" rows="2" readonly></textarea>
+          <div class="carve-actions"><button id="carveCopy">Copy challenge</button><button id="carvePlayDesign" disabled>Play this design</button></div>
+        </section>
+        <div id="carveRayPanel">
+        <div class="carve-legend" id="carveLegend"><span data-kind="kept">● Present</span><span>· Empty</span></div>
+        <div class="carve-layer-nav"><button id="carvePrev" type="button" aria-label="Previous layer">←</button>
+          <span id="carveLayer" role="status">Layer 1 of 9</span><button id="carveNext" type="button" aria-label="Next layer">→</button></div>
+        <div id="carveGrid" class="carve-grid" role="grid" aria-label="Third shadow rays" aria-describedby="carveHelp"></div>
+        </div>
+        <div id="carveFinePanel" hidden>
+          <p id="carveFineHelp">Layer 1 is the top. Rows run front to back. Remove or restore cells while keeping the original shadows intact.</p>
+          <div class="carve-fine-nav"><button id="carveFinePrev" type="button" aria-label="Previous volume layer">←</button>
+            <span id="carveFineLayer" role="status"></span><button id="carveFineNext" type="button" aria-label="Next volume layer">→</button></div>
+          <div id="carveFineGrid" class="carve-fine-grid" role="group" aria-label="Volume cells"></div>
+        </div>
+        <div class="carve-actions"><button id="carveCut" aria-pressed="true">Carve</button><button id="carveRestore" aria-pressed="false">Restore</button><button id="carveUndo" disabled>Undo</button><button id="carveReset">Reset</button><button id="carveHints" aria-pressed="false">Show differences</button></div>
+        <p id="carveStatus" role="status" aria-live="polite"></p>
+        <button id="carveSave" class="preview-button" disabled>Save shadow study · SVG</button>
+      </section>
+    </div>
+    <p class="carve-note">Workshop uses a coarse, discrete sculpture for exploring shadows. Changes stay in this workshop and do not affect timed records.</p>
+  </dialog>
+  <dialog id="replayDialog" class="replay-dialog" aria-labelledby="replayTitle">
+    <div class="dialog-head"><div><div class="kicker">CLOUDFORM / ROUND REPLAY</div><h2 id="replayTitle">Your turn, replayed</h2></div>
+      <button id="replayClose" aria-label="Close replay">✕</button></div>
+    <p>Watch your recorded turns and the two pinned shadows. The replay is time-compressed.</p>
+    <div class="replay-stage"><canvas id="replayScene" width="480" height="300" aria-label="Replayed sculpture"></canvas>
+      <div class="replay-shadow"><canvas id="replayShadow" width="196" height="196" aria-label="Replayed live shadow"></canvas><span>LIVE SHADOW</span></div></div>
+    <div class="replay-controls"><button id="replayToggle" class="primary">Play replay</button>
+      <button id="replayRestart">Restart</button><label for="replaySeek">Replay position</label>
+      <input id="replaySeek" type="range" min="0" max="1000" value="0" step="1"></div>
+    <p id="replayStatus" role="status">0 of 2 views pinned</p>
+  </dialog>
+  <dialog id="pauseDialog" class="idle-dialog" aria-labelledby="pauseTitle" aria-describedby="pauseDescription">
+    <div class="kicker">ROUND PAUSED</div><h2 id="pauseTitle">Take a moment</h2>
+    <p id="pauseDescription">The clock is stopped. Resuming marks this round assisted and keeps it out of booth records.</p>
+    <div class="dialog-actions"><button id="endRound">End round</button><button id="resumeRound" class="primary" autofocus>Resume round</button></div>
+  </dialog>
+  <dialog id="idleDialog" class="idle-dialog" role="alertdialog" aria-labelledby="idleTitle" aria-describedby="idleDescription">
+    <div class="kicker">BOOTH RESET</div><h2 id="idleTitle">Still playing?</h2>
+    <p id="idleDescription">This station will return to the first pair after inactivity. Your saved pieces and scores stay here.</p>
+    <p class="idle-count">Reset in <strong id="idleSeconds" aria-live="off">25</strong> seconds</p>
+    <div class="dialog-actions"><button id="idleReset">Reset now</button><button id="idleContinue" class="primary" autofocus>Keep playing</button></div>
+  </dialog>
+  <footer>Cloudform · Original artwork · Local play</footer>
+</body>
+</html>

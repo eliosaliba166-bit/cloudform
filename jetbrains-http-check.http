@@ -1,0 +1,424 @@
+### Game entry point
+GET http://{{host}}/index.html
+
+> {%
+client.test("Game page is available", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/html", "Expected HTML");
+  client.assert(response.headers.valueOf("X-Content-Type-Options") === "nosniff", "Missing MIME protection");
+  client.assert(response.headers.valueOf("Cache-Control") === "no-cache", "Unexpected cache policy");
+  client.assert(response.headers.valueOf("X-Frame-Options") === "SAMEORIGIN", "Missing same-origin frame protection");
+  const html = String(response.body);
+  const interaction = html.match(/<script\s+defer\s+src="(app\.js)"/);
+  const print = html.match(/<script\s+defer\s+src="(postcard\.js)"/);
+  client.assert(!!interaction && !!print, "Entry page must declare the game and print scripts");
+  const scripts = [], scriptTag = /<script\s+defer\s+src="([^"]+)"\s*><\/script>/g;
+  let tag;
+  while ((tag = scriptTag.exec(html)) !== null) scripts.push(tag[1]);
+  const dependencies = ["geometry.js", "surface.js", "session.js", "records.js", "circuit.js", "replay.js", "kiosk.js", "duel.js", "model-export.js", "commission.js", "storage.js",
+    "audience-pick.js", "fold-card.js", "booth-client.js", "gamepad.js", "mesh.js", "software.js", "postcard.js", "share.js", "qrcode.js",
+    "shadow-repair.js", "partner-repair.js", "partner-repair-ui.js", "partner-network-ui.js"];
+  client.assert(dependencies.every(name => scripts.includes(name)), "Entry page is missing a game dependency");
+  client.assert(scripts.indexOf("app.js") === scripts.length - 1, "Game must load after its dependencies");
+  const style = html.match(/<link\s+rel="stylesheet"\s+href="(style\.css)"/);
+  client.assert(!!style, "Entry page must declare its stylesheet");
+  client.assert(html.includes('href="spotter.html"'), "Entry page must link to the partner screen");
+  client.assert(html.includes('id="collectionResult"') && html.includes('id="collectionSave"'),
+    "Entry page must expose the Matchday result and poster action");
+  client.assert(html.includes('id="replayOpen"') && html.includes('id="replaySeek"'),
+    "Entry page must expose the personal replay controls");
+  client.assert(html.includes('id="kioskEnabled"') && html.includes('id="idleDialog"'),
+    "Entry page must expose the optional booth reset controls");
+  client.assert(html.includes('id="exportModel"'), "Entry page must expose the sculpture export");
+  client.assert(html.includes('id="exportFold"'), "Entry page must expose the foldable display");
+  client.assert(html.includes('id="sharedBooth"'), "Entry page must include the optional shared booth");
+  client.assert(html.includes('id="duelStart"') && html.includes('id="duelPanel"'), "Entry page must expose the local duel");
+  client.assert(html.includes('id="audienceNext"'), "Entry page must expose the optional audience choice");
+  client.global.set("interaction_asset", interaction[1]);
+  client.global.set("print_asset", print[1]);
+  client.global.set("geometry_asset", scripts[scripts.indexOf("geometry.js")]);
+});
+%}
+
+### Audience display
+GET http://{{host}}/display.html
+
+> {%
+client.test("Audience display is available", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/html", "Expected HTML");
+  const html = String(response.body);
+  for (const asset of ["geometry.js", "fold-card.js", "surface.js", "mesh.js", "software.js", "installation.js", "audience-pick.js", "display.js"]) {
+    client.assert(html.includes('src="' + asset + '"'), "Audience display is missing " + asset);
+  }
+  client.assert(html.includes('id="audiencePick"'), "Audience display must expose the choice panel");
+  client.assert(html.includes('id="attractSculpture"') && html.includes('id="attractToggle"'), "Audience display must expose the idle preview controls");
+});
+%}
+
+### Game geometry
+GET http://{{host}}/{{geometry_asset}}
+
+> {%
+client.test("Geometry is served as JavaScript", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  const source = String(response.body);
+  client.assert(source.includes("Cloudform") && source.includes("buildHull") && source.includes("createModel"),
+    "Geometry module must expose the sculpture builder");
+  client.global.set("geometry_source", source);
+});
+%}
+
+### Circuit geometry and course contract
+GET http://{{host}}/circuit.js
+
+> {%
+client.test("Served circuit validates poses and separates courses", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  // Execute the two locally served modules in isolated CommonJS containers.
+  function load(source, requireModule) {
+    const module = { exports: {} };
+    new Function("module", "exports", "require", source)(module, module.exports, requireModule);
+    return module.exports;
+  }
+  const geometry = load(client.global.get("geometry_source"), function () { throw Error("Unexpected dependency"); });
+  const circuit = load(String(response.body), function (name) {
+    client.assert(name === "./geometry.js", "Unexpected circuit dependency");
+    return geometry;
+  });
+  client.global.set("matchday_specs", JSON.stringify(circuit.specs));
+  const proof = circuit.specs.map(function (spec) {
+    const offset = geometry.normalize(spec.cloudShift * 17 + spec.spireShift * 23 +
+      spec.cloudStyle * 41 + spec.cityStyle * 53 + 31);
+    return [geometry.normalize(-offset) * 100, geometry.normalize(90 - offset) * 100];
+  });
+  client.assert(circuit.verifyProof(proof), "Valid pins must reproduce the three sculptures");
+  let run = circuit.begin();
+  proof.forEach(function (pins) { run = circuit.complete(run, 12000, false, pins); });
+  const code = circuit.encode(run), decoded = circuit.decode(code);
+  client.assert(code.startsWith("cc3.") && decoded.course === 2 && decoded.proof.length === 3,
+    "New challenges must preserve course and poses");
+  const invalid = proof.map(function (pins) { return pins.slice(); });
+  invalid[1][1] = invalid[1][0];
+  client.assert(!circuit.verifyProof(invalid), "Duplicate views must fail validation");
+  client.assert(circuit.decode("cc1.1.2.3").course === undefined,
+    "Legacy challenges must retain the original course");
+});
+%}
+
+### Matchday poster progress contract
+GET http://{{host}}/commission.js
+
+> {%
+client.test("Served poster tracks exact saved pairs", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  const module = { exports: {} };
+  new Function("module", "exports", String(response.body))(module, module.exports);
+  const poster = module.exports, specs = JSON.parse(client.global.get("matchday_specs"));
+  const progress = poster.progress([specs[0], specs[0], Object.assign({}, specs[1], {name: "Edited"})], specs);
+  client.assert(JSON.stringify(progress) === "[true,false,false]", "Only exact saved pairs count");
+  client.assert(poster.nextIndex([true,false,true], 2) === 1, "Next pair must skip saved pairs");
+  client.assert(poster.progress(specs, specs).every(Boolean), "All three saved pairs must complete the poster");
+});
+%}
+
+### Sculpture export contract
+GET http://{{host}}/model-export.js
+
+> {%
+client.test("Sculpture export produces a closed binary STL", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  const module = { exports: {} };
+  new Function("module", "exports", String(response.body))(module, module.exports);
+  const surface = { positions: [0,0,0, 1,0,0, 0,1,0, 0,0,1], indices: [0,2,1, 0,1,3, 0,3,2, 1,2,3] };
+  const binary = module.exports.encode(surface, 80), view = new DataView(binary);
+  client.assert(view.getUint32(80, true) === 4 && binary.byteLength === 284, "STL records must match the triangle count");
+  let rejected = false;
+  try { module.exports.encode({ positions: surface.positions, indices: surface.indices.slice(0, 9) }); }
+  catch (_) { rejected = true; }
+  client.assert(rejected, "Open surfaces must be rejected");
+  const attempts = [];
+  const result = module.exports.encodeSurface([], [], function (front, side, step, method) {
+    attempts.push(method || "nets");
+    return method === "tetra" ? surface : { positions: surface.positions, indices: surface.indices.slice(0, 9) };
+  });
+  client.assert(result.method === "tetrahedral" && attempts.join(",") === "nets,tetra",
+    "An open surface must retry with the tetrahedral mesh");
+  client.assert(new DataView(result.data).getUint32(80, true) === 4, "The fallback must produce a valid STL");
+});
+%}
+
+### Personal replay contract
+GET http://{{host}}/replay.js
+
+> {%
+client.test("Served replay preserves travel and pinned views", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  const module = { exports: {} };
+  new Function("module", "exports", String(response.body))(module, module.exports);
+  const replay = module.exports, trace = replay.begin(10, 0);
+  replay.record(trace, 350, 100, null, 340);
+  replay.record(trace, 350, 200, 0);
+  replay.record(trace, 90, 300, 1);
+  const result = replay.finish(trace);
+  client.assert(!!result, "Both pins must produce a replay");
+  client.assert(Math.abs(replay.sample(result, result.points[1].time / 2).angle - 180) < 0.1,
+    "Slider travel must preserve direction");
+  client.assert(replay.sample(result, result.duration).pinned === 2, "Both pins must be retained");
+  client.assert(replay.finish(replay.begin(0, 0)) === null, "Incomplete turns must not replay");
+});
+%}
+
+### Unknown files remain inaccessible
+GET http://{{host}}/not-a-game-asset.js
+
+> {%
+client.test("Unknown files are rejected", function () {
+  client.assert(response.status === 404, "Expected HTTP 404");
+});
+%}
+
+### Interaction script is served
+GET http://{{host}}/{{interaction_asset}}
+
+> {%
+client.test("Interaction script is available", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  client.assert(response.headers.valueOf("X-Content-Type-Options") === "nosniff", "Missing MIME protection");
+  const source = String(response.body);
+  client.assert(source.includes("CloudMesh") && source.includes("CloudShare") && source.includes("CloudPostcard"),
+    "Game entry must reference the renderer, sharing and print modules");
+});
+%}
+
+### Source and local notes stay outside the served allowlist
+GET http://{{host}}/README.md
+
+> {%
+client.test("Development files are not served", function () {
+  client.assert(response.status === 404, "Expected HTTP 404");
+});
+%}
+
+### Personal print renderer is served
+GET http://{{host}}/{{print_asset}}
+
+> {%
+client.test("Print renderer is available", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  client.assert(String(response.body).includes("CloudPostcard") && String(response.body).includes("render"),
+    "Print module must expose its renderer");
+});
+%}
+
+### Head requests support local worker health checks
+HEAD http://{{host}}/model-worker.js
+
+> {%
+client.test("HEAD returns the sculpture worker metadata", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript metadata");
+});
+%}
+
+### The booth server is read-only
+POST http://{{host}}/index.html
+
+> {%
+client.test("Write methods are rejected", function () {
+  client.assert(response.status === 404, "Expected HTTP 404");
+});
+%}
+
+### Partner repair geometry
+GET http://{{host}}/shadow-repair.js
+
+> {%
+client.test("Repair geometry builds a compatible two-view puzzle", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  const module = { exports: {} };
+  new Function("module", "exports", String(response.body))(module, module.exports);
+  const repair = module.exports;
+  client.assert(repair.total === 3, "Expected three booth pairs");
+  for (let stage = 0; stage < repair.total; stage++) for (let variant = 0; variant < repair.variantCount; variant++) {
+    const puzzle = repair.puzzle(stage, variant), plan = repair.plan(...puzzle.masks);
+    client.assert(!repair.valid(...puzzle.masks) && plan && plan.moves.length > 0,
+      "Each starting pair must require repair");
+    client.assert(plan.moves.length === puzzle.par, "The authored repair must reach its stated minimum");
+    const masks = puzzle.masks.map(mask => mask.slice());
+    for (const move of plan.moves) {
+      client.assert(!!masks[move.view][move.from] && !masks[move.view][move.to], "Invalid transfer");
+      masks[move.view][move.from] = 0;
+      masks[move.view][move.to] = 1;
+    }
+    client.assert(repair.valid(...masks), "Planned moves must make both views compatible");
+    // Independently project the Cartesian product of occupied columns at each height.
+    const projected = [new Uint8Array(repair.N ** 2), new Uint8Array(repair.N ** 2)];
+    for (let y = 0; y < repair.N; y++) for (let x = 0; x < repair.N; x++) {
+      for (let z = 0; z < repair.N; z++) if (masks[0][y * repair.N + x] && masks[1][y * repair.N + z]) {
+        projected[0][y * repair.N + x] = 1;
+        projected[1][y * repair.N + z] = 1;
+      }
+    }
+    client.assert(projected.every((view, i) => view.every((ink, j) => ink === masks[i][j])),
+      "Reconstructed projections must reproduce both repaired views");
+  }
+  client.global.set("repair_geometry_source", String(response.body));
+});
+%}
+
+### Partner handoff and reveal contract
+GET http://{{host}}/partner-repair.js
+
+> {%
+client.test("Private views stay separate until a valid repair is checked", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  const geometryModule = { exports: {} };
+  new Function("module", "exports", client.global.get("repair_geometry_source"))(geometryModule, geometryModule.exports);
+  const repair = geometryModule.exports, partnerModule = { exports: {} };
+  new Function("module", "exports", "require", String(response.body))(
+    partnerModule, partnerModule.exports, function (name) {
+      client.assert(name === "./shadow-repair.js", "Unexpected partner dependency");
+      return repair;
+    });
+  const partner = partnerModule.exports;
+  for (let stage = 0; stage < repair.total; stage++) for (let variant = 0; variant < repair.variantCount; variant++) {
+    let state = partner.start(stage, { variant });
+    const first = partner.view(state);
+    client.assert(!!first.mask && !first.masks, "Private view must expose one projection");
+    client.assert(!partner.check(state).state.solved, "Both players must see their views");
+    const covered = partner.pass(state);
+    client.assert(partner.move(covered, 1, 2) === covered && partner.undo(covered) === covered,
+      "Covered turns cannot be edited");
+    client.assert(partner.check(covered).conflicts === null, "Covered turns cannot be checked");
+    client.assert(!partner.check(partner.uncover(covered)).state.solved, "Conflicting views must stay unsolved");
+    function pass() {
+      state = partner.pass(state);
+      client.assert(partner.view(state).covered && !partner.view(state).mask, "Handoff must conceal the view");
+      state = partner.uncover(state);
+    }
+    for (const move of repair.plan(...state.masks).moves) {
+      if (state.role !== move.view) pass();
+      state = partner.move(state, Math.floor(move.from / repair.N), Math.floor(move.to / repair.N));
+    }
+    if (!state.seen[1 - state.role]) pass();
+    state = partner.check(state).state;
+    client.assert(state.solved && partner.view(state).masks.length === 2 && partner.view(state).firstTry,
+      "A first-try repair must reveal both views");
+  }
+});
+%}
+
+### Audience invitations expire and reject unrelated answers
+GET http://{{host}}/spectator-call.js
+
+> {%
+client.test("Audience calls validate repaired shadows and expire", function () {
+  client.assert(response.status === 200 && response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  const geometry = { exports: {} };
+  new Function("module", "exports", client.global.get("repair_geometry_source"))(geometry, geometry.exports);
+  const module = { exports: {} };
+  new Function("module", "exports", "require", String(response.body))(module, module.exports, function (name) {
+    client.assert(name === "./shadow-repair.js", "Unexpected dependency");
+    return geometry.exports;
+  });
+  const R = geometry.exports, S = module.exports, masks = R.puzzle(0, 0).masks.map(m => m.slice());
+  for (const move of R.plan(...masks).moves) masks[move.view] = R.move(masks[move.view], move.from, move.to);
+  const raw = { id: "abcdef1234", at: 1000000, front: Array.from(masks[0]), side: Array.from(masks[1]) };
+  const call = S.request(raw, raw.at);
+  client.assert(!!call && !S.request(raw, raw.at + S.ttl + 1), "Fresh calls pass and expired calls fail");
+  client.assert(!!S.answer({ id: raw.id, choice: 0 }, call), "Valid answer rejected");
+  client.assert(!S.answer({ id: "other", choice: 0 }, call), "Unrelated answer accepted");
+});
+%}
+
+### Welcome example preserves ink
+GET http://{{host}}/welcome-diagram.js
+
+> {%
+client.test("Welcome example repairs both mismatched rows", function () {
+  client.assert(response.status === 200 && response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  const module = { exports: {} };
+  new Function("module", "exports", String(response.body))(module, module.exports);
+  const example = module.exports, before = example.example(), after = example.example(true);
+  client.assert(before[0].some((row, i) => !!row.length !== !!before[1][i].length), "Expected an impossible starting pair");
+  client.assert(after[0].every((row, i) => !!row.length === !!after[1][i].length), "Repaired rows must agree");
+  client.assert(after.every((view, i) => view.flat().length === before[i].flat().length), "Ink must be preserved");
+});
+%}
+
+### Light study preserves projections
+GET http://{{host}}/light-card.js
+
+> {%
+client.test("Layer swaps change the top and preserve the other views", function () {
+  client.assert(response.status === 200 && response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  const geometryModule = { exports: {} };
+  new Function("module", "exports", client.global.get("repair_geometry_source"))(geometryModule, geometryModule.exports);
+  const module = { exports: {} };
+  new Function("module", "exports", "require", String(response.body))(module, module.exports, function (name) {
+    client.assert(name === "./shadow-repair.js", "Unexpected light-card dependency");
+    return geometryModule.exports;
+  });
+  const light = module.exports, cells = [[0, 0, 0], [1, 0, 1]], before = light.projections(cells);
+  const after = light.projections(light.swap(cells, 0, 0, 1));
+  client.assert(after.front.every((v, i) => v === before.front[i]) && after.side.every((v, i) => v === before.side[i]),
+    "Front and side must remain unchanged");
+  client.assert(after.top.some((v, i) => v !== before.top[i]), "Top must change");
+  client.global.set("light_card_source", String(response.body));
+});
+%}
+
+### Third-light studies preserve both repaired shadows
+GET http://{{host}}/shadow-cross-section.js
+
+> {%
+client.test("Third-light models have equal material and distinct top shadows", function () {
+  client.assert(response.status === 200, "Expected HTTP 200");
+  client.assert(response.contentType.mimeType === "text/javascript", "Expected JavaScript");
+  const geometryModule = { exports: {} };
+  new Function("module", "exports", client.global.get("repair_geometry_source"))(geometryModule, geometryModule.exports);
+  const repair = geometryModule.exports, crossModule = { exports: {} };
+  new Function("module", "exports", "require", String(response.body))(
+    crossModule, crossModule.exports, function (name) {
+      if (name === "./shadow-repair.js") return repair;
+      if (name === "./light-card.js") {
+        const lightModule = { exports: {} };
+        new Function("module", "exports", "require", client.global.get("light_card_source"))(
+          lightModule, lightModule.exports, function (dependency) {
+            client.assert(dependency === "./shadow-repair.js", "Unexpected light-card dependency");
+            return repair;
+          });
+        return lightModule.exports;
+      }
+      throw Error("Unexpected cross-section dependency");
+    });
+  const cross = crossModule.exports;
+  for (let stage = 0; stage < repair.total; stage++) for (let variant = 0; variant < repair.variantCount; variant++) {
+    const masks = repair.puzzle(stage, variant).masks.map(mask => mask.slice());
+    for (const move of repair.plan(...masks).moves) {
+      masks[move.view] = repair.transfer(masks[move.view], Math.floor(move.from / repair.N),
+        Math.floor(move.to / repair.N)).next;
+    }
+    const study = cross.spotlightStudy(...masks);
+    client.assert(!!study, "Expected a third-light study");
+    const [a, b] = study.models;
+    const area = model => model.top.reduce((sum, cell) => sum + cell, 0);
+    client.assert(a.cells.length === b.cells.length && area(a) === area(b), "Models must have equal material and top area");
+    client.assert(a.top.some((cell, i) => cell !== b.top[i]), "Top shadows must differ");
+    for (const model of study.models) for (let y = 0; y < repair.N; y++) {
+      const row = model.cells.filter(cell => cell[1] === y).map(cell => [cell[0], cell[2]]);
+      client.assert(cross.coverage(...masks, y, row).valid, "Each model must preserve both original shadows");
+    }
+  }
+});
+%}
